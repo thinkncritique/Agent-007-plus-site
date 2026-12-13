@@ -1,0 +1,188 @@
+{
+  "d": {
+    "results": [
+      {
+        "__metadata": {
+          "type": "API_MATERIAL_STOCK_SRV.A_MatlStkInAcctModType"
+        },
+        "Material": "4711",
+        "Plant": "1010",
+        "StorageLocation": "0001",
+        "Batch": "",
+        "InventoryStockType": "01",
+        "InventorySpecialStockType": "",
+        "MaterialBaseUnit": "PC",
+        "MatlWrhsStkQtyInMatlBaseUnit": "120.000"
+      },
+      {
+        "__metadata": {
+          "type": "API_MATERIAL_STOCK_SRV.A_MatlStkInAcctModType"
+        },
+        "Material": "4712",
+        "Plant": "1010",
+        "StorageLocation": "0001",
+        "Batch": "",
+        "InventoryStockType": "01",
+        "InventorySpecialStockType": "",
+        "MaterialBaseUnit": "PC",
+        "MatlWrhsStkQtyInMatlBaseUnit": "40.000"
+      },
+      {
+        "__metadata": {
+          "type": "API_MATERIAL_STOCK_SRV.A_MatlStkInAcctModType"
+        },
+        "Material": "4801",
+        "Plant": "1010",
+        "StorageLocation": "0001",
+        "Batch": "",
+        "InventoryStockType": "01",
+        "InventorySpecialStockType": "",
+        "MaterialBaseUnit": "PC",
+        "MatlWrhsStkQtyInMatlBaseUnit": "240.000"
+      },
+      {
+        "__metadata": {
+          "type": "API_MATERIAL_STOCK_SRV.A_MatlStkInAcctModType"
+        },
+        "Material": "4802",
+        "Plant": "1010",
+        "StorageLocation": "0001",
+        "Batch": "",
+        "InventoryStockType": "01",
+        "InventorySpecialStockType": "",
+        "MaterialBaseUnit": "PC",
+        "MatlWrhsStkQtyInMatlBaseUnit": "200.000"
+      },
+      {
+        "__metadata": {
+          "type": "API_MATERIAL_STOCK_SRV.A_MatlStkInAcctModType"
+        },
+        "Material": "4901",
+        "Plant": "1010",
+        "StorageLocation": "0001",
+        "Batch": "",
+        "InventoryStockType": "01",
+        "InventorySpecialStockType": "",
+        "MaterialBaseUnit": "PC",
+        "MatlWrhsStkQtyInMatlBaseUnit": "672.000"
+      },
+      {
+        "__metadata": {
+          "type": "API_MATERIAL_STOCK_SRV.A_MatlStkInAcctModType"
+        },
+        "Material": "4902",
+        "Plant": "1010",
+        "StorageLocation": "0001",
+        "Batch": "",
+        "InventoryStockType": "01",
+        "InventorySpecialStockType": "",
+        "MaterialBaseUnit": "PC",
+        "MatlWrhsStkQtyInMatlBaseUnit": "264.000"
+      },
+      {
+        "__metadata": {
+          "type": "API_MATERIAL_STOCK_SRV.A_MatlStkInAcctModType"
+        },
+        "Material": "5001",
+        "Plant": "1010",
+        "StorageLocation": "0001",
+        "Batch": "",
+        "InventoryStockType": "01",
+        "InventorySpecialStockType": "",
+        "MaterialBaseUnit": "PC",
+        "MatlWrhsStkQtyInMatlBaseUnit": "72.000"
+      },
+      {
+        "__metadata": {
+          "type": "API_MATERIAL_STOCK_SRV.A_MatlStkInAcctModType"
+        },
+        "Material": "5002",
+        "Plant": "1010",
+        "StorageLocation": "0001",
+        "Batch": "",
+        "InventoryStockType": "01",
+        "InventorySpecialStockType": "",
+        "MaterialBaseUnit": "PC",
+        "MatlWrhsStkQtyInMatlBaseUnit": "90.000"
+      },
+      {
+        "__metadata": {
+          "type": "API_MATERIAL_STOCK_SRV.A_MatlStkInAcctModType"
+        },
+        "Material": "5101",
+        "Plant": "1010",
+        "StorageLocation": "0001",
+        "Batch": "",
+        "InventoryStockType": "01",
+        "InventorySpecialStockType": "",
+        "MaterialBaseUnit": "PC",
+        "MatlWrhsStkQtyInMatlBaseUnit": "60.000"
+      },
+      {
+        "__metadata": {
+          "type": "API_MATERIAL_STOCK_SRV.A_MatlStkInAcctModType"
+        },
+        "Material": "5102",
+        "Plant": "1010",
+        "StorageLocation": "0001",
+        "Batch": "",
+        "InventoryStockType": "01",
+        "InventorySpecialStockType": "",
+        "MaterialBaseUnit": "PC",
+        "MatlWrhsStkQtyInMatlBaseUnit": "192.000"
+      },
+      {
+        "__metadata": {
+          "type": "API_MATERIAL_STOCK_SRV.A_MatlStkInAcctModType"
+        },
+        "Material": "5201",
+        "Plant": "1010",
+        "StorageLocation": "0001",
+        "Batch": "",
+        "InventoryStockType": "01",
+        "InventorySpecialStockType": "",
+        "MaterialBaseUnit": "PC",
+        "MatlWrhsStkQtyInMatlBaseUnit": "36.000"
+      },
+      {
+        "__metadata": {
+          "type": "API_MATERIAL_STOCK_SRV.A_MatlStkInAcctModType"
+        },
+        "Material": "5301",
+        "Plant": "1010",
+        "StorageLocation": "0001",
+        "Batch": "",
+        "InventoryStockType": "01",
+        "InventorySpecialStockType": "",
+        "MaterialBaseUnit": "PC",
+        "MatlWrhsStkQtyInMatlBaseUnit": "600.000"
+      },
+      {
+        "__metadata": {
+          "type": "API_MATERIAL_STOCK_SRV.A_MatlStkInAcctModType"
+        },
+        "Material": "5302",
+        "Plant": "1010",
+        "StorageLocation": "0001",
+        "Batch": "",
+        "InventoryStockType": "01",
+        "InventorySpecialStockType": "",
+        "MaterialBaseUnit": "PC",
+        "MatlWrhsStkQtyInMatlBaseUnit": "400.000"
+      },
+      {
+        "__metadata": {
+          "type": "API_MATERIAL_STOCK_SRV.A_MatlStkInAcctModType"
+        },
+        "Material": "5401",
+        "Plant": "1010",
+        "StorageLocation": "0001",
+        "Batch": "",
+        "InventoryStockType": "01",
+        "InventorySpecialStockType": "",
+        "MaterialBaseUnit": "PC",
+        "MatlWrhsStkQtyInMatlBaseUnit": "72.000"
+      }
+    ]
+  }
+}

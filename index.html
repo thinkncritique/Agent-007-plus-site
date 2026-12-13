@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Agent 007+ · Warehouse model builder for SAP LGM</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink: #1d2433; --muted: #6b7280; --line: #e3e6ec; --brand: #1e3a8a; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; color: var(--ink); background: #f5f6f8; }
+  header { background: var(--brand); color: #fff; padding: 18px 28px; }
+  header h1 { margin: 0 0 4px; font-size: 22px; }
+  header p { margin: 0; opacity: .85; font-size: 14px; }
+  main { padding: 20px 28px; max-width: 1300px; margin: 0 auto; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; margin-bottom: 16px; }
+  h2 { font-size: 16px; margin: 0 0 10px; }
+  textarea { width: 100%; height: 110px; font-family: ui-monospace, monospace; font-size: 12px; }
+  button { background: var(--brand); color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; font-size: 14px; cursor: pointer; margin: 2px 6px 2px 0; }
+  button.secondary { background: #fff; color: var(--brand); border: 1px solid var(--brand); }
+  button:disabled { opacity: .5; cursor: wait; }
+  .chips span { display: inline-block; margin-right: 8px; padding: 3px 10px; border-radius: 12px; font-size: 13px; }
+  .ok { background: #e7f4e4; color: #27500a; }
+  .assumed { background: #fdf1dc; color: #7a4a06; }
+  .missing { background: #fbe4e4; color: #8a1f1f; }
+  .conflict { background: #ece9fb; color: #3c3489; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { border-bottom: 1px solid #eceef2; padding: 5px 6px; text-align: left; vertical-align: top; }
+  th { background: #f3f4f7; position: sticky; top: 0; }
+  td.ok, td.assumed, td.missing, td.conflict { cursor: help; }
+  .scroll { max-height: 420px; overflow: auto; }
+  ol { margin: 0; padding-left: 22px; }
+  li { margin-bottom: 5px; }
+  .muted { color: var(--muted); font-size: 12px; }
+  #status { font-size: 13px; color: var(--muted); }
+  #error { color: #8a1f1f; font-size: 13px; }
+  .legend span { margin-right: 10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Agent 007+ · Spin up a warehouse in SAP LGM in hours, not weeks</h1>
+  <p>Milestone 1: a warehouse manager's own files → one warehouse model in which every value says where it came from. Team D.</p>
+</header>
+<main>
+  <section>
+    <h2>1. Choose files</h2>
+    <p class="muted">Everything runs in your browser (Python via Pyodide). Your files are not uploaded anywhere.</p>
+    <p><input type="file" id="files" multiple accept=".xlsx,.csv"></p>
+    <p class="muted">Or try a sample file (Weber Beverages, fictional data):</p>
+    <p>
+      <button class="secondary sample" data-file="Inventory_free_text_location.xlsx">Free-text locations</button>
+      <button class="secondary sample" data-file="Inventory_split_location.xlsx">Split columns + product list</button>
+      <button class="secondary sample" data-file="Lagerbestand_DE.xlsx">German file</button>
+    </p>
+    <h2>2. Chat answers (optional)</h2>
+    <p class="muted">Answers from the guided questions, as JSON. Pre-filled with the Weber Beverages example; clear it to see the model without them.</p>
+    <textarea id="chat"></textarea>
+    <p><button id="build" disabled>Build model</button> <span id="status">Loading Python…</span> <span id="error"></span></p>
+  </section>
+  <div id="result"></div>
+  <p class="muted">Source code and documentation: see the GitHub repository. Hover any value to see its source.</p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+<script>
+const MODULES = ["__init__.py", "units.py", "ingest.py", "locations.py", "model.py", "builder.py"];
+const SAMPLE_DIR = "Tenant Data Inventory Templates/Claude Simulated Files/";
+const status = document.getElementById("status"), err = document.getElementById("error");
+const buildBtn = document.getElementById("build");
+let py = null, sampleFile = null;
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+async function fetchText(path) {
+  const r = await fetch(encodeURI(path));
+  if (!r.ok) throw new Error(`could not load ${path} (${r.status})`);
+  return r.text();
+}
+
+async function boot() {
+  try {
+    document.getElementById("chat").value = await fetchText("samples/chat_answers_weber.json");
+    py = await loadPyodide();
+    status.textContent = "Loading openpyxl…";
+    await py.loadPackage("micropip");
+    await py.pyimport("micropip").install("openpyxl");
+    status.textContent = "Loading Agent 007+…";
+    py.FS.mkdirTree("/app/agent007/templates");
+    for (const m of MODULES) py.FS.writeFile(`/app/agent007/${m}`, await fetchText(`agent007/${m}`));
+    py.FS.writeFile("/app/agent007/templates/small_beverage_wholesaler.json",
+                    await fetchText("agent007/templates/small_beverage_wholesaler.json"));
+    await py.runPythonAsync("import sys; sys.path.insert(0, '/app'); import agent007.builder");
+    status.textContent = "Ready.";
+    buildBtn.disabled = false;
+  } catch (e) {
+    status.textContent = "";
+    err.textContent = "Could not start: " + e.message;
+  }
+}
+
+document.querySelectorAll(".sample").forEach(b => b.onclick = async () => {
+  err.textContent = "";
+  try {
+    const r = await fetch(encodeURI(SAMPLE_DIR + b.dataset.file));
+    if (!r.ok) throw new Error(r.status);
+    sampleFile = { name: b.dataset.file, data: new Uint8Array(await r.arrayBuffer()) };
+    document.getElementById("files").value = "";
+    status.textContent = `Sample chosen: ${b.dataset.file}`;
+    if (py) buildBtn.click();
+  } catch (e) { err.textContent = "Could not load sample: " + e.message; }
+});
+document.getElementById("files").onchange = () => { sampleFile = null; };
+
+buildBtn.onclick = async () => {
+  err.textContent = "";
+  const picked = document.getElementById("files").files;
+  const inputs = [];
+  for (const f of picked) inputs.push({ name: f.name, data: new Uint8Array(await f.arrayBuffer()) });
+  if (!inputs.length && sampleFile) inputs.push(sampleFile);
+  if (!inputs.length) { err.textContent = "Choose a file or a sample first."; return; }
+  const chat = document.getElementById("chat").value.trim();
+  if (chat) { try { JSON.parse(chat); } catch (e) { err.textContent = "Chat answers are not valid JSON."; return; } }
+
+  buildBtn.disabled = true; status.textContent = "Building…";
+  try {
+    py.FS.mkdirTree("/in");
+    for (const f of py.FS.readdir("/in")) if (f !== "." && f !== "..") py.FS.unlink("/in/" + f);
+    const paths = inputs.map(f => { py.FS.writeFile("/in/" + f.name, f.data); return "/in/" + f.name; });
+    py.globals.set("PATHS", py.toPy(paths));
+    py.globals.set("CHAT", chat);
+    const out = await py.runPythonAsync(`
+import json
+from agent007.builder import build_model, load_template
+model = build_model(list(PATHS), load_template(), json.loads(CHAT) if CHAT else None)
+json.dumps(model.to_dict(), ensure_ascii=False)
+`);
+    render(JSON.parse(out), inputs.map(f => f.name));
+    status.textContent = "Done.";
+  } catch (e) {
+    err.textContent = "Build failed: " + e.message.split("\n").slice(-2).join(" ");
+    status.textContent = "";
+  } finally { buildBtn.disabled = false; }
+};
+
+function cell(v) {
+  if (!v) return "<td></td>";
+  const tip = `source: ${v.source}${v.note ? "\nnote: " + v.note : ""}`;
+  const shown = v.value === null || v.value === undefined ? "–" : (Array.isArray(v.value) ? v.value.join(", ") : v.value);
+  return `<td class="${v.status}" title="${esc(tip)}">${esc(shown)}</td>`;
+}
+function table(title, records, cols) {
+  const rows = records.map(r => "<tr>" + cols.map(c => cell(r[c])).join("") + "</tr>").join("");
+  return `<section><h2>${title} (${records.length})</h2><div class="scroll"><table><tr>${cols.map(c => `<th>${c}</th>`).join("")}</tr>${rows}</table></div></section>`;
+}
+function render(m, names) {
+  const s = m.summary;
+  let html = `<section><h2>Result for ${esc(names.join(", "))}</h2><div class="chips">
+      <span class="ok">${s.ok} ok</span><span class="assumed">${s.assumed} assumed</span>
+      <span class="missing">${s.missing} missing</span><span class="conflict">${s.conflict} conflict</span></div>
+      <p class="muted legend"><span class="ok">&nbsp;ok&nbsp;</span> from a file or chat ·
+      <span class="assumed">&nbsp;assumed&nbsp;</span> template default or rule, to confirm ·
+      <span class="missing">&nbsp;missing&nbsp;</span> must be asked. Hover a value to see its source.</p>
+      ${m.fileNotes.length ? "<p class='muted'>" + m.fileNotes.map(esc).join("<br>") + "</p>" : ""}</section>`;
+  html += `<section><h2>Open questions for the customer (${m.openQuestions.length})</h2><ol>` +
+    m.openQuestions.map(q => `<li>${esc(q.text)}${q.suggestion ? ` <span class="muted">(suggested: ${esc(q.suggestion)})</span>` : ""}</li>`).join("") + "</ol></section>";
+  html += table("Products", Object.values(m.products), ["id","description","packingUnit","piecesPerPackingUnit","grossWeightPerPackingUnitKg","storageCondition","bestBeforeTracking","inProductList"]);
+  html += table("Storage areas", Object.values(m.areas), ["id","description","temperature","aisles"]);
+  html += table("Bins (LGM: aisle / stack / level)", Object.values(m.bins), ["id","storageArea","aisle","level","stack","maxWeight","weightUnit"]);
+  html += table("Stock", m.stock, ["product","bin","quantity","unit","pieces","bestBefore"]);
+  document.getElementById("result").innerHTML = html;
+}
+
+boot();
+</script>
+</body>
+</html>

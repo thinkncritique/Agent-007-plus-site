@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Agent 007+ · Build model</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; color: #1d2433; background: #f5f6f8; }
+  header { background: #1e3a8a; color: #fff; padding: 14px 28px; }
+  header h1 { margin: 0; font-size: 20px; }
+  main { padding: 20px 28px; max-width: 1300px; }
+  section { background: #fff; border: 1px solid #e3e6ec; border-radius: 10px; padding: 16px 20px; margin-bottom: 16px; }
+  h2 { font-size: 16px; margin: 0 0 10px; }
+  textarea { width: 100%; height: 90px; font-family: ui-monospace, monospace; font-size: 12px; }
+  button { background: #1e3a8a; color: #fff; border: 0; border-radius: 6px; padding: 8px 16px; font-size: 14px; cursor: pointer; }
+  .chips span { display: inline-block; margin-right: 8px; padding: 3px 10px; border-radius: 12px; font-size: 13px; }
+  .ok { background: #e7f4e4; color: #27500a; }
+  .assumed { background: #fdf1dc; color: #7a4a06; }
+  .missing { background: #fbe4e4; color: #8a1f1f; }
+  .conflict { background: #ece9fb; color: #3c3489; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { border-bottom: 1px solid #eceef2; padding: 5px 6px; text-align: left; vertical-align: top; }
+  th { background: #f3f4f7; }
+  td.ok, td.assumed, td.missing, td.conflict { cursor: help; }
+  ol { margin: 0; padding-left: 22px; }
+  li { margin-bottom: 4px; }
+  .muted { color: #6b7280; font-size: 12px; }
+  #error { color: #8a1f1f; }
+</style>
+</head>
+<body>
+<header><h1>Agent 007+ · Milestone 1: files → warehouse model</h1></header>
+<main>
+  <section>
+    <h2>1. Customer files and chat answers</h2>
+    <p><input type="file" id="files" multiple accept=".xlsx,.csv"></p>
+    <p class="muted">Chat answers (optional, JSON – e.g. samples/chat_answers_weber.json):</p>
+    <textarea id="chat"></textarea>
+    <p><button id="build">Build model</button> <span id="error"></span></p>
+  </section>
+  <div id="result"></div>
+</main>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function cell(v) {
+  if (!v) return "<td></td>";
+  const tip = `source: ${v.source}${v.note ? "\nnote: " + v.note : ""}`;
+  const shown = v.value === null || v.value === undefined ? "–" : (Array.isArray(v.value) ? v.value.join(", ") : v.value);
+  return `<td class="${v.status}" title="${esc(tip)}">${esc(shown)}</td>`;
+}
+function table(title, records, cols) {
+  const rows = records.map(r => "<tr>" + cols.map(c => cell(r[c])).join("") + "</tr>").join("");
+  return `<section><h2>${title} (${records.length})</h2><table><tr>${cols.map(c => `<th>${c}</th>`).join("")}</tr>${rows}</table></section>`;
+}
+document.getElementById("build").onclick = async () => {
+  const err = document.getElementById("error"); err.textContent = "";
+  const files = document.getElementById("files").files;
+  if (!files.length) { err.textContent = "Choose at least one file first."; return; }
+  const fd = new FormData();
+  for (const f of files) fd.append("files", f);
+  const chat = document.getElementById("chat").value.trim();
+  if (chat) {
+    try { JSON.parse(chat); } catch (e) { err.textContent = "Chat answers are not valid JSON."; return; }
+    fd.append("chat", chat);
+  }
+  const res = await fetch("/api/model", { method: "POST", body: fd });
+  if (!res.ok) { err.textContent = "Build failed: " + res.status; return; }
+  const m = await res.json();
+  const s = m.summary;
+  let html = `<section><h2>Summary</h2><div class="chips">
+      <span class="ok">${s.ok} ok</span><span class="assumed">${s.assumed} assumed</span>
+      <span class="missing">${s.missing} missing</span><span class="conflict">${s.conflict} conflict</span></div>
+      <p class="muted">Hover a value to see where it came from.</p>
+      ${m.fileNotes.length ? "<p class='muted'>" + m.fileNotes.map(esc).join("<br>") + "</p>" : ""}</section>`;
+  html += `<section><h2>Open questions (${m.openQuestions.length})</h2><ol>` +
+    m.openQuestions.map(q => `<li>${esc(q.text)}${q.suggestion ? ` <span class="muted">(suggested: ${esc(q.suggestion)})</span>` : ""}</li>`).join("") + "</ol></section>";
+  html += table("Products", Object.values(m.products), ["id","description","packingUnit","piecesPerPackingUnit","grossWeightPerPackingUnitKg","storageCondition","bestBeforeTracking"]);
+  html += table("Storage areas", Object.values(m.areas), ["id","description","temperature","aisles"]);
+  html += table("Bins", Object.values(m.bins), ["id","storageArea","aisle","level","stack","maxWeight","weightUnit"]);
+  html += table("Stock", m.stock, ["product","bin","quantity","unit","pieces","bestBefore"]);
+  document.getElementById("result").innerHTML = html;
+};
+</script>
+</body>
+</html>

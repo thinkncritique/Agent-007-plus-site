@@ -1,0 +1,18 @@
+{
+  "d": {
+    "results": [
+      {
+        "Plant": "1010",
+        "PlantName": "Weber Beverages Saarbrücken",
+        "CityName": "Saarbrücken",
+        "Country": "DE",
+        "StorageLocations": [
+          {
+            "StorageLocation": "0001",
+            "StorageLocationName": "Main warehouse"
+          }
+        ]
+      }
+    ]
+  }
+}

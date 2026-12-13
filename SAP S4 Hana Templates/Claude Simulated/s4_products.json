@@ -1,0 +1,1476 @@
+{
+  "d": {
+    "results": [
+      {
+        "__metadata": {
+          "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product('4711')",
+          "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product('4711')",
+          "type": "API_PRODUCT_SRV.A_ProductType"
+        },
+        "Product": "4711",
+        "ProductType": "HAWA",
+        "ProductOldID": "MM-400",
+        "ProductGroup": "BEV01",
+        "BaseUnit": "PC",
+        "GrossWeight": "0.000",
+        "NetWeight": "0.000",
+        "WeightUnit": "KG",
+        "MaterialVolume": "0.000",
+        "VolumeUnit": "",
+        "ProductStandardID": "4025500111111",
+        "IsMarkedForDeletion": false,
+        "to_Description": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductDescription(Product='4711',Language='EN')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductDescription(Product='4711',Language='EN')",
+                "type": "API_PRODUCT_SRV.A_ProductDescriptionType"
+              },
+              "Product": "4711",
+              "Language": "EN",
+              "ProductDescription": "Müller Milk Chocolate 400 ml"
+            }
+          ]
+        },
+        "to_ProductUnitsOfMeasure": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='4711',AlternativeUnit='PC')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='4711',AlternativeUnit='PC')",
+                "type": "API_PRODUCT_SRV.A_ProductUnitsOfMeasureType"
+              },
+              "Product": "4711",
+              "AlternativeUnit": "PC",
+              "QuantityNumerator": "1",
+              "QuantityDenominator": "1",
+              "GrossWeight": "0.000",
+              "WeightUnit": "KG"
+            },
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='4711',AlternativeUnit='CR')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='4711',AlternativeUnit='CR')",
+                "type": "API_PRODUCT_SRV.A_ProductUnitsOfMeasureType"
+              },
+              "Product": "4711",
+              "AlternativeUnit": "CR",
+              "QuantityNumerator": "24",
+              "QuantityDenominator": "1",
+              "GrossWeight": "0.000",
+              "WeightUnit": "KG"
+            }
+          ]
+        },
+        "to_ProductStorage": {
+          "__metadata": {
+            "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductStorage('4711')",
+            "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductStorage('4711')",
+            "type": "API_PRODUCT_SRV.A_ProductStorageType"
+          },
+          "Product": "4711",
+          "StorageConditions": "",
+          "TemperatureConditionInd": "",
+          "TotalShelfLife": "60",
+          "MinRemainingShelfLife": "15"
+        },
+        "to_Plant": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductPlant(Product='4711',Plant='1010')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductPlant(Product='4711',Plant='1010')",
+                "type": "API_PRODUCT_SRV.A_ProductPlantType"
+              },
+              "Product": "4711",
+              "Plant": "1010",
+              "IsMarkedForDeletion": false,
+              "to_StorageLocation": {
+                "results": [
+                  {
+                    "Product": "4711",
+                    "Plant": "1010",
+                    "StorageLocation": "0001"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "__metadata": {
+          "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product('4712')",
+          "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product('4712')",
+          "type": "API_PRODUCT_SRV.A_ProductType"
+        },
+        "Product": "4712",
+        "ProductType": "HAWA",
+        "ProductOldID": "MM-410",
+        "ProductGroup": "BEV01",
+        "BaseUnit": "PC",
+        "GrossWeight": "0.450",
+        "NetWeight": "0.427",
+        "WeightUnit": "KG",
+        "MaterialVolume": "0.000",
+        "VolumeUnit": "",
+        "ProductStandardID": "4025500111128",
+        "IsMarkedForDeletion": false,
+        "to_Description": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductDescription(Product='4712',Language='EN')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductDescription(Product='4712',Language='EN')",
+                "type": "API_PRODUCT_SRV.A_ProductDescriptionType"
+              },
+              "Product": "4712",
+              "Language": "EN",
+              "ProductDescription": "Müller Milk Vanilla 400 ml"
+            }
+          ]
+        },
+        "to_ProductUnitsOfMeasure": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='4712',AlternativeUnit='PC')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='4712',AlternativeUnit='PC')",
+                "type": "API_PRODUCT_SRV.A_ProductUnitsOfMeasureType"
+              },
+              "Product": "4712",
+              "AlternativeUnit": "PC",
+              "QuantityNumerator": "1",
+              "QuantityDenominator": "1",
+              "GrossWeight": "0.450",
+              "WeightUnit": "KG"
+            },
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='4712',AlternativeUnit='CR')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='4712',AlternativeUnit='CR')",
+                "type": "API_PRODUCT_SRV.A_ProductUnitsOfMeasureType"
+              },
+              "Product": "4712",
+              "AlternativeUnit": "CR",
+              "QuantityNumerator": "20",
+              "QuantityDenominator": "1",
+              "GrossWeight": "0.000",
+              "WeightUnit": "KG"
+            }
+          ]
+        },
+        "to_ProductStorage": {
+          "__metadata": {
+            "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductStorage('4712')",
+            "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductStorage('4712')",
+            "type": "API_PRODUCT_SRV.A_ProductStorageType"
+          },
+          "Product": "4712",
+          "StorageConditions": "",
+          "TemperatureConditionInd": "02",
+          "TotalShelfLife": "60",
+          "MinRemainingShelfLife": "15"
+        },
+        "to_Plant": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductPlant(Product='4712',Plant='1010')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductPlant(Product='4712',Plant='1010')",
+                "type": "API_PRODUCT_SRV.A_ProductPlantType"
+              },
+              "Product": "4712",
+              "Plant": "1010",
+              "IsMarkedForDeletion": false,
+              "to_StorageLocation": {
+                "results": [
+                  {
+                    "Product": "4712",
+                    "Plant": "1010",
+                    "StorageLocation": "0001"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "__metadata": {
+          "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product('4801')",
+          "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product('4801')",
+          "type": "API_PRODUCT_SRV.A_ProductType"
+        },
+        "Product": "4801",
+        "ProductType": "HAWA",
+        "ProductOldID": "WA-150",
+        "ProductGroup": "BEV01",
+        "BaseUnit": "PC",
+        "GrossWeight": "1.700",
+        "NetWeight": "1.615",
+        "WeightUnit": "KG",
+        "MaterialVolume": "0.000",
+        "VolumeUnit": "",
+        "ProductStandardID": "4001234500017",
+        "IsMarkedForDeletion": false,
+        "to_Description": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductDescription(Product='4801',Language='EN')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductDescription(Product='4801',Language='EN')",
+                "type": "API_PRODUCT_SRV.A_ProductDescriptionType"
+              },
+              "Product": "4801",
+              "Language": "EN",
+              "ProductDescription": "Mineral water still 1.5 l"
+            }
+          ]
+        },
+        "to_ProductUnitsOfMeasure": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='4801',AlternativeUnit='PC')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='4801',AlternativeUnit='PC')",
+                "type": "API_PRODUCT_SRV.A_ProductUnitsOfMeasureType"
+              },
+              "Product": "4801",
+              "AlternativeUnit": "PC",
+              "QuantityNumerator": "1",
+              "QuantityDenominator": "1",
+              "GrossWeight": "1.700",
+              "WeightUnit": "KG"
+            },
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='4801',AlternativeUnit='CR')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='4801',AlternativeUnit='CR')",
+                "type": "API_PRODUCT_SRV.A_ProductUnitsOfMeasureType"
+              },
+              "Product": "4801",
+              "AlternativeUnit": "CR",
+              "QuantityNumerator": "6",
+              "QuantityDenominator": "1",
+              "GrossWeight": "0.000",
+              "WeightUnit": "KG"
+            }
+          ]
+        },
+        "to_ProductStorage": {
+          "__metadata": {
+            "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductStorage('4801')",
+            "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductStorage('4801')",
+            "type": "API_PRODUCT_SRV.A_ProductStorageType"
+          },
+          "Product": "4801",
+          "StorageConditions": "",
+          "TemperatureConditionInd": "",
+          "TotalShelfLife": "365",
+          "MinRemainingShelfLife": "91"
+        },
+        "to_Plant": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductPlant(Product='4801',Plant='1010')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductPlant(Product='4801',Plant='1010')",
+                "type": "API_PRODUCT_SRV.A_ProductPlantType"
+              },
+              "Product": "4801",
+              "Plant": "1010",
+              "IsMarkedForDeletion": false,
+              "to_StorageLocation": {
+                "results": [
+                  {
+                    "Product": "4801",
+                    "Plant": "1010",
+                    "StorageLocation": "0001"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "__metadata": {
+          "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product('4802')",
+          "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product('4802')",
+          "type": "API_PRODUCT_SRV.A_ProductType"
+        },
+        "Product": "4802",
+        "ProductType": "HAWA",
+        "ProductOldID": "WA-151",
+        "ProductGroup": "BEV01",
+        "BaseUnit": "PC",
+        "GrossWeight": "1.700",
+        "NetWeight": "1.615",
+        "WeightUnit": "KG",
+        "MaterialVolume": "0.000",
+        "VolumeUnit": "",
+        "ProductStandardID": "4001234500024",
+        "IsMarkedForDeletion": false,
+        "to_Description": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductDescription(Product='4802',Language='EN')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductDescription(Product='4802',Language='EN')",
+                "type": "API_PRODUCT_SRV.A_ProductDescriptionType"
+              },
+              "Product": "4802",
+              "Language": "EN",
+              "ProductDescription": "Mineral water sparkling 1.5 l"
+            }
+          ]
+        },
+        "to_ProductUnitsOfMeasure": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='4802',AlternativeUnit='PC')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='4802',AlternativeUnit='PC')",
+                "type": "API_PRODUCT_SRV.A_ProductUnitsOfMeasureType"
+              },
+              "Product": "4802",
+              "AlternativeUnit": "PC",
+              "QuantityNumerator": "1",
+              "QuantityDenominator": "1",
+              "GrossWeight": "1.700",
+              "WeightUnit": "KG"
+            },
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='4802',AlternativeUnit='CR')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='4802',AlternativeUnit='CR')",
+                "type": "API_PRODUCT_SRV.A_ProductUnitsOfMeasureType"
+              },
+              "Product": "4802",
+              "AlternativeUnit": "CR",
+              "QuantityNumerator": "6",
+              "QuantityDenominator": "1",
+              "GrossWeight": "0.000",
+              "WeightUnit": "KG"
+            }
+          ]
+        },
+        "to_ProductStorage": {
+          "__metadata": {
+            "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductStorage('4802')",
+            "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductStorage('4802')",
+            "type": "API_PRODUCT_SRV.A_ProductStorageType"
+          },
+          "Product": "4802",
+          "StorageConditions": "",
+          "TemperatureConditionInd": "",
+          "TotalShelfLife": "365",
+          "MinRemainingShelfLife": "91"
+        },
+        "to_Plant": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductPlant(Product='4802',Plant='1010')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductPlant(Product='4802',Plant='1010')",
+                "type": "API_PRODUCT_SRV.A_ProductPlantType"
+              },
+              "Product": "4802",
+              "Plant": "1010",
+              "IsMarkedForDeletion": false,
+              "to_StorageLocation": {
+                "results": [
+                  {
+                    "Product": "4802",
+                    "Plant": "1010",
+                    "StorageLocation": "0001"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "__metadata": {
+          "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product('4901')",
+          "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product('4901')",
+          "type": "API_PRODUCT_SRV.A_ProductType"
+        },
+        "Product": "4901",
+        "ProductType": "HAWA",
+        "ProductOldID": "CO-033",
+        "ProductGroup": "BEV01",
+        "BaseUnit": "PC",
+        "GrossWeight": "0.360",
+        "NetWeight": "0.342",
+        "WeightUnit": "KG",
+        "MaterialVolume": "0.000",
+        "VolumeUnit": "",
+        "ProductStandardID": "5000112500017",
+        "IsMarkedForDeletion": false,
+        "to_Description": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductDescription(Product='4901',Language='EN')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductDescription(Product='4901',Language='EN')",
+                "type": "API_PRODUCT_SRV.A_ProductDescriptionType"
+              },
+              "Product": "4901",
+              "Language": "EN",
+              "ProductDescription": "Cola can 0.33 l"
+            }
+          ]
+        },
+        "to_ProductUnitsOfMeasure": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='4901',AlternativeUnit='PC')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='4901',AlternativeUnit='PC')",
+                "type": "API_PRODUCT_SRV.A_ProductUnitsOfMeasureType"
+              },
+              "Product": "4901",
+              "AlternativeUnit": "PC",
+              "QuantityNumerator": "1",
+              "QuantityDenominator": "1",
+              "GrossWeight": "0.360",
+              "WeightUnit": "KG"
+            },
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='4901',AlternativeUnit='TRY')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='4901',AlternativeUnit='TRY')",
+                "type": "API_PRODUCT_SRV.A_ProductUnitsOfMeasureType"
+              },
+              "Product": "4901",
+              "AlternativeUnit": "TRY",
+              "QuantityNumerator": "24",
+              "QuantityDenominator": "1",
+              "GrossWeight": "0.000",
+              "WeightUnit": "KG"
+            }
+          ]
+        },
+        "to_ProductStorage": {
+          "__metadata": {
+            "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductStorage('4901')",
+            "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductStorage('4901')",
+            "type": "API_PRODUCT_SRV.A_ProductStorageType"
+          },
+          "Product": "4901",
+          "StorageConditions": "",
+          "TemperatureConditionInd": "",
+          "TotalShelfLife": "270",
+          "MinRemainingShelfLife": "67"
+        },
+        "to_Plant": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductPlant(Product='4901',Plant='1010')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductPlant(Product='4901',Plant='1010')",
+                "type": "API_PRODUCT_SRV.A_ProductPlantType"
+              },
+              "Product": "4901",
+              "Plant": "1010",
+              "IsMarkedForDeletion": false,
+              "to_StorageLocation": {
+                "results": [
+                  {
+                    "Product": "4901",
+                    "Plant": "1010",
+                    "StorageLocation": "0001"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "__metadata": {
+          "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product('4902')",
+          "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product('4902')",
+          "type": "API_PRODUCT_SRV.A_ProductType"
+        },
+        "Product": "4902",
+        "ProductType": "HAWA",
+        "ProductOldID": "CO-100",
+        "ProductGroup": "BEV01",
+        "BaseUnit": "PC",
+        "GrossWeight": "1.150",
+        "NetWeight": "1.092",
+        "WeightUnit": "KG",
+        "MaterialVolume": "0.000",
+        "VolumeUnit": "",
+        "ProductStandardID": "5000112500024",
+        "IsMarkedForDeletion": false,
+        "to_Description": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductDescription(Product='4902',Language='EN')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductDescription(Product='4902',Language='EN')",
+                "type": "API_PRODUCT_SRV.A_ProductDescriptionType"
+              },
+              "Product": "4902",
+              "Language": "EN",
+              "ProductDescription": "Cola PET 1.0 l"
+            }
+          ]
+        },
+        "to_ProductUnitsOfMeasure": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='4902',AlternativeUnit='PC')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='4902',AlternativeUnit='PC')",
+                "type": "API_PRODUCT_SRV.A_ProductUnitsOfMeasureType"
+              },
+              "Product": "4902",
+              "AlternativeUnit": "PC",
+              "QuantityNumerator": "1",
+              "QuantityDenominator": "1",
+              "GrossWeight": "1.150",
+              "WeightUnit": "KG"
+            },
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='4902',AlternativeUnit='CR')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='4902',AlternativeUnit='CR')",
+                "type": "API_PRODUCT_SRV.A_ProductUnitsOfMeasureType"
+              },
+              "Product": "4902",
+              "AlternativeUnit": "CR",
+              "QuantityNumerator": "12",
+              "QuantityDenominator": "1",
+              "GrossWeight": "0.000",
+              "WeightUnit": "KG"
+            }
+          ]
+        },
+        "to_ProductStorage": {
+          "__metadata": {
+            "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductStorage('4902')",
+            "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductStorage('4902')",
+            "type": "API_PRODUCT_SRV.A_ProductStorageType"
+          },
+          "Product": "4902",
+          "StorageConditions": "",
+          "TemperatureConditionInd": "",
+          "TotalShelfLife": "270",
+          "MinRemainingShelfLife": "67"
+        },
+        "to_Plant": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductPlant(Product='4902',Plant='1010')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductPlant(Product='4902',Plant='1010')",
+                "type": "API_PRODUCT_SRV.A_ProductPlantType"
+              },
+              "Product": "4902",
+              "Plant": "1010",
+              "IsMarkedForDeletion": false,
+              "to_StorageLocation": {
+                "results": [
+                  {
+                    "Product": "4902",
+                    "Plant": "1010",
+                    "StorageLocation": "0001"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "__metadata": {
+          "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product('5001')",
+          "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product('5001')",
+          "type": "API_PRODUCT_SRV.A_ProductType"
+        },
+        "Product": "5001",
+        "ProductType": "HAWA",
+        "ProductOldID": "OJ-100",
+        "ProductGroup": "BEV01",
+        "BaseUnit": "PC",
+        "GrossWeight": "1.080",
+        "NetWeight": "1.026",
+        "WeightUnit": "KG",
+        "MaterialVolume": "0.000",
+        "VolumeUnit": "",
+        "ProductStandardID": "4009876500011",
+        "IsMarkedForDeletion": false,
+        "to_Description": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductDescription(Product='5001',Language='EN')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductDescription(Product='5001',Language='EN')",
+                "type": "API_PRODUCT_SRV.A_ProductDescriptionType"
+              },
+              "Product": "5001",
+              "Language": "EN",
+              "ProductDescription": "Orange juice 1 l"
+            }
+          ]
+        },
+        "to_ProductUnitsOfMeasure": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5001',AlternativeUnit='PC')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5001',AlternativeUnit='PC')",
+                "type": "API_PRODUCT_SRV.A_ProductUnitsOfMeasureType"
+              },
+              "Product": "5001",
+              "AlternativeUnit": "PC",
+              "QuantityNumerator": "1",
+              "QuantityDenominator": "1",
+              "GrossWeight": "1.080",
+              "WeightUnit": "KG"
+            },
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5001',AlternativeUnit='BOX')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5001',AlternativeUnit='BOX')",
+                "type": "API_PRODUCT_SRV.A_ProductUnitsOfMeasureType"
+              },
+              "Product": "5001",
+              "AlternativeUnit": "BOX",
+              "QuantityNumerator": "6",
+              "QuantityDenominator": "1",
+              "GrossWeight": "0.000",
+              "WeightUnit": "KG"
+            }
+          ]
+        },
+        "to_ProductStorage": {
+          "__metadata": {
+            "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductStorage('5001')",
+            "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductStorage('5001')",
+            "type": "API_PRODUCT_SRV.A_ProductStorageType"
+          },
+          "Product": "5001",
+          "StorageConditions": "",
+          "TemperatureConditionInd": "",
+          "TotalShelfLife": "300",
+          "MinRemainingShelfLife": "75"
+        },
+        "to_Plant": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductPlant(Product='5001',Plant='1010')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductPlant(Product='5001',Plant='1010')",
+                "type": "API_PRODUCT_SRV.A_ProductPlantType"
+              },
+              "Product": "5001",
+              "Plant": "1010",
+              "IsMarkedForDeletion": false,
+              "to_StorageLocation": {
+                "results": [
+                  {
+                    "Product": "5001",
+                    "Plant": "1010",
+                    "StorageLocation": "0001"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "__metadata": {
+          "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product('5002')",
+          "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product('5002')",
+          "type": "API_PRODUCT_SRV.A_ProductType"
+        },
+        "Product": "5002",
+        "ProductType": "HAWA",
+        "ProductOldID": "",
+        "ProductGroup": "BEV01",
+        "BaseUnit": "PC",
+        "GrossWeight": "1.080",
+        "NetWeight": "1.026",
+        "WeightUnit": "KG",
+        "MaterialVolume": "0.000",
+        "VolumeUnit": "",
+        "ProductStandardID": "4009876500028",
+        "IsMarkedForDeletion": false,
+        "to_Description": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductDescription(Product='5002',Language='EN')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductDescription(Product='5002',Language='EN')",
+                "type": "API_PRODUCT_SRV.A_ProductDescriptionType"
+              },
+              "Product": "5002",
+              "Language": "EN",
+              "ProductDescription": "Apple juice 1 l"
+            }
+          ]
+        },
+        "to_ProductUnitsOfMeasure": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5002',AlternativeUnit='PC')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5002',AlternativeUnit='PC')",
+                "type": "API_PRODUCT_SRV.A_ProductUnitsOfMeasureType"
+              },
+              "Product": "5002",
+              "AlternativeUnit": "PC",
+              "QuantityNumerator": "1",
+              "QuantityDenominator": "1",
+              "GrossWeight": "1.080",
+              "WeightUnit": "KG"
+            },
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5002',AlternativeUnit='BOX')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5002',AlternativeUnit='BOX')",
+                "type": "API_PRODUCT_SRV.A_ProductUnitsOfMeasureType"
+              },
+              "Product": "5002",
+              "AlternativeUnit": "BOX",
+              "QuantityNumerator": "6",
+              "QuantityDenominator": "1",
+              "GrossWeight": "0.000",
+              "WeightUnit": "KG"
+            }
+          ]
+        },
+        "to_ProductStorage": {
+          "__metadata": {
+            "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductStorage('5002')",
+            "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductStorage('5002')",
+            "type": "API_PRODUCT_SRV.A_ProductStorageType"
+          },
+          "Product": "5002",
+          "StorageConditions": "",
+          "TemperatureConditionInd": "",
+          "TotalShelfLife": "300",
+          "MinRemainingShelfLife": "75"
+        },
+        "to_Plant": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductPlant(Product='5002',Plant='1010')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductPlant(Product='5002',Plant='1010')",
+                "type": "API_PRODUCT_SRV.A_ProductPlantType"
+              },
+              "Product": "5002",
+              "Plant": "1010",
+              "IsMarkedForDeletion": false,
+              "to_StorageLocation": {
+                "results": [
+                  {
+                    "Product": "5002",
+                    "Plant": "1010",
+                    "StorageLocation": "0001"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "__metadata": {
+          "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product('5101')",
+          "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product('5101')",
+          "type": "API_PRODUCT_SRV.A_ProductType"
+        },
+        "Product": "5101",
+        "ProductType": "HAWA",
+        "ProductOldID": "IT-150",
+        "ProductGroup": "BEV01",
+        "BaseUnit": "PC",
+        "GrossWeight": "1.650",
+        "NetWeight": "1.567",
+        "WeightUnit": "KG",
+        "MaterialVolume": "0.000",
+        "VolumeUnit": "",
+        "ProductStandardID": "4012345600015",
+        "IsMarkedForDeletion": false,
+        "to_Description": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductDescription(Product='5101',Language='EN')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductDescription(Product='5101',Language='EN')",
+                "type": "API_PRODUCT_SRV.A_ProductDescriptionType"
+              },
+              "Product": "5101",
+              "Language": "EN",
+              "ProductDescription": "Iced tea peach 1.5 l"
+            }
+          ]
+        },
+        "to_ProductUnitsOfMeasure": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5101',AlternativeUnit='PC')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5101',AlternativeUnit='PC')",
+                "type": "API_PRODUCT_SRV.A_ProductUnitsOfMeasureType"
+              },
+              "Product": "5101",
+              "AlternativeUnit": "PC",
+              "QuantityNumerator": "1",
+              "QuantityDenominator": "1",
+              "GrossWeight": "1.650",
+              "WeightUnit": "KG"
+            },
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5101',AlternativeUnit='CR')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5101',AlternativeUnit='CR')",
+                "type": "API_PRODUCT_SRV.A_ProductUnitsOfMeasureType"
+              },
+              "Product": "5101",
+              "AlternativeUnit": "CR",
+              "QuantityNumerator": "6",
+              "QuantityDenominator": "1",
+              "GrossWeight": "0.000",
+              "WeightUnit": "KG"
+            }
+          ]
+        },
+        "to_ProductStorage": {
+          "__metadata": {
+            "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductStorage('5101')",
+            "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductStorage('5101')",
+            "type": "API_PRODUCT_SRV.A_ProductStorageType"
+          },
+          "Product": "5101",
+          "StorageConditions": "",
+          "TemperatureConditionInd": "",
+          "TotalShelfLife": "365",
+          "MinRemainingShelfLife": "91"
+        },
+        "to_Plant": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductPlant(Product='5101',Plant='1010')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductPlant(Product='5101',Plant='1010')",
+                "type": "API_PRODUCT_SRV.A_ProductPlantType"
+              },
+              "Product": "5101",
+              "Plant": "1010",
+              "IsMarkedForDeletion": false,
+              "to_StorageLocation": {
+                "results": [
+                  {
+                    "Product": "5101",
+                    "Plant": "1010",
+                    "StorageLocation": "0001"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "__metadata": {
+          "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product('5102')",
+          "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product('5102')",
+          "type": "API_PRODUCT_SRV.A_ProductType"
+        },
+        "Product": "5102",
+        "ProductType": "HAWA",
+        "ProductOldID": "EN-025",
+        "ProductGroup": "BEV01",
+        "BaseUnit": "PC",
+        "GrossWeight": "0.270",
+        "NetWeight": "0.257",
+        "WeightUnit": "KG",
+        "MaterialVolume": "0.000",
+        "VolumeUnit": "",
+        "ProductStandardID": "9002490100018",
+        "IsMarkedForDeletion": false,
+        "to_Description": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductDescription(Product='5102',Language='EN')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductDescription(Product='5102',Language='EN')",
+                "type": "API_PRODUCT_SRV.A_ProductDescriptionType"
+              },
+              "Product": "5102",
+              "Language": "EN",
+              "ProductDescription": "Energy drink 0.25 l can"
+            }
+          ]
+        },
+        "to_ProductUnitsOfMeasure": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5102',AlternativeUnit='PC')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5102',AlternativeUnit='PC')",
+                "type": "API_PRODUCT_SRV.A_ProductUnitsOfMeasureType"
+              },
+              "Product": "5102",
+              "AlternativeUnit": "PC",
+              "QuantityNumerator": "1",
+              "QuantityDenominator": "1",
+              "GrossWeight": "0.270",
+              "WeightUnit": "KG"
+            },
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5102',AlternativeUnit='TRY')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5102',AlternativeUnit='TRY')",
+                "type": "API_PRODUCT_SRV.A_ProductUnitsOfMeasureType"
+              },
+              "Product": "5102",
+              "AlternativeUnit": "TRY",
+              "QuantityNumerator": "24",
+              "QuantityDenominator": "1",
+              "GrossWeight": "0.000",
+              "WeightUnit": "KG"
+            }
+          ]
+        },
+        "to_ProductStorage": {
+          "__metadata": {
+            "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductStorage('5102')",
+            "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductStorage('5102')",
+            "type": "API_PRODUCT_SRV.A_ProductStorageType"
+          },
+          "Product": "5102",
+          "StorageConditions": "",
+          "TemperatureConditionInd": "",
+          "TotalShelfLife": "540",
+          "MinRemainingShelfLife": "135"
+        },
+        "to_Plant": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductPlant(Product='5102',Plant='1010')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductPlant(Product='5102',Plant='1010')",
+                "type": "API_PRODUCT_SRV.A_ProductPlantType"
+              },
+              "Product": "5102",
+              "Plant": "1010",
+              "IsMarkedForDeletion": false,
+              "to_StorageLocation": {
+                "results": [
+                  {
+                    "Product": "5102",
+                    "Plant": "1010",
+                    "StorageLocation": "0001"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "__metadata": {
+          "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product('5201')",
+          "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product('5201')",
+          "type": "API_PRODUCT_SRV.A_ProductType"
+        },
+        "Product": "5201",
+        "ProductType": "HAWA",
+        "ProductOldID": "SY-050",
+        "ProductGroup": "BEV01",
+        "BaseUnit": "PC",
+        "GrossWeight": "0.700",
+        "NetWeight": "0.665",
+        "WeightUnit": "KG",
+        "MaterialVolume": "0.000",
+        "VolumeUnit": "",
+        "ProductStandardID": "4006789000019",
+        "IsMarkedForDeletion": false,
+        "to_Description": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductDescription(Product='5201',Language='EN')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductDescription(Product='5201',Language='EN')",
+                "type": "API_PRODUCT_SRV.A_ProductDescriptionType"
+              },
+              "Product": "5201",
+              "Language": "EN",
+              "ProductDescription": "Elderflower syrup 0.5 l"
+            }
+          ]
+        },
+        "to_ProductUnitsOfMeasure": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5201',AlternativeUnit='PC')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5201',AlternativeUnit='PC')",
+                "type": "API_PRODUCT_SRV.A_ProductUnitsOfMeasureType"
+              },
+              "Product": "5201",
+              "AlternativeUnit": "PC",
+              "QuantityNumerator": "1",
+              "QuantityDenominator": "1",
+              "GrossWeight": "0.700",
+              "WeightUnit": "KG"
+            },
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5201',AlternativeUnit='BOX')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5201',AlternativeUnit='BOX')",
+                "type": "API_PRODUCT_SRV.A_ProductUnitsOfMeasureType"
+              },
+              "Product": "5201",
+              "AlternativeUnit": "BOX",
+              "QuantityNumerator": "6",
+              "QuantityDenominator": "1",
+              "GrossWeight": "0.000",
+              "WeightUnit": "KG"
+            }
+          ]
+        },
+        "to_ProductStorage": {
+          "__metadata": {
+            "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductStorage('5201')",
+            "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductStorage('5201')",
+            "type": "API_PRODUCT_SRV.A_ProductStorageType"
+          },
+          "Product": "5201",
+          "StorageConditions": "",
+          "TemperatureConditionInd": "",
+          "TotalShelfLife": "720",
+          "MinRemainingShelfLife": "180"
+        },
+        "to_Plant": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductPlant(Product='5201',Plant='1010')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductPlant(Product='5201',Plant='1010')",
+                "type": "API_PRODUCT_SRV.A_ProductPlantType"
+              },
+              "Product": "5201",
+              "Plant": "1010",
+              "IsMarkedForDeletion": false,
+              "to_StorageLocation": {
+                "results": [
+                  {
+                    "Product": "5201",
+                    "Plant": "1010",
+                    "StorageLocation": "0001"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "__metadata": {
+          "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product('5301')",
+          "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product('5301')",
+          "type": "API_PRODUCT_SRV.A_ProductType"
+        },
+        "Product": "5301",
+        "ProductType": "HAWA",
+        "ProductOldID": "BE-050",
+        "ProductGroup": "BEV01",
+        "BaseUnit": "PC",
+        "GrossWeight": "0.875",
+        "NetWeight": "0.831",
+        "WeightUnit": "KG",
+        "MaterialVolume": "0.000",
+        "VolumeUnit": "",
+        "ProductStandardID": "4100123400016",
+        "IsMarkedForDeletion": false,
+        "to_Description": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductDescription(Product='5301',Language='EN')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductDescription(Product='5301',Language='EN')",
+                "type": "API_PRODUCT_SRV.A_ProductDescriptionType"
+              },
+              "Product": "5301",
+              "Language": "EN",
+              "ProductDescription": "Pils beer 0.5 l bottle"
+            }
+          ]
+        },
+        "to_ProductUnitsOfMeasure": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5301',AlternativeUnit='PC')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5301',AlternativeUnit='PC')",
+                "type": "API_PRODUCT_SRV.A_ProductUnitsOfMeasureType"
+              },
+              "Product": "5301",
+              "AlternativeUnit": "PC",
+              "QuantityNumerator": "1",
+              "QuantityDenominator": "1",
+              "GrossWeight": "0.875",
+              "WeightUnit": "KG"
+            },
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5301',AlternativeUnit='CR')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5301',AlternativeUnit='CR')",
+                "type": "API_PRODUCT_SRV.A_ProductUnitsOfMeasureType"
+              },
+              "Product": "5301",
+              "AlternativeUnit": "CR",
+              "QuantityNumerator": "20",
+              "QuantityDenominator": "1",
+              "GrossWeight": "0.000",
+              "WeightUnit": "KG"
+            }
+          ]
+        },
+        "to_ProductStorage": {
+          "__metadata": {
+            "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductStorage('5301')",
+            "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductStorage('5301')",
+            "type": "API_PRODUCT_SRV.A_ProductStorageType"
+          },
+          "Product": "5301",
+          "StorageConditions": "",
+          "TemperatureConditionInd": "",
+          "TotalShelfLife": "180",
+          "MinRemainingShelfLife": "45"
+        },
+        "to_Plant": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductPlant(Product='5301',Plant='1010')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductPlant(Product='5301',Plant='1010')",
+                "type": "API_PRODUCT_SRV.A_ProductPlantType"
+              },
+              "Product": "5301",
+              "Plant": "1010",
+              "IsMarkedForDeletion": false,
+              "to_StorageLocation": {
+                "results": [
+                  {
+                    "Product": "5301",
+                    "Plant": "1010",
+                    "StorageLocation": "0001"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "__metadata": {
+          "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product('5302')",
+          "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product('5302')",
+          "type": "API_PRODUCT_SRV.A_ProductType"
+        },
+        "Product": "5302",
+        "ProductType": "HAWA",
+        "ProductOldID": "BE-051",
+        "ProductGroup": "BEV01",
+        "BaseUnit": "PC",
+        "GrossWeight": "0.875",
+        "NetWeight": "0.831",
+        "WeightUnit": "KG",
+        "MaterialVolume": "0.000",
+        "VolumeUnit": "",
+        "ProductStandardID": "4100123400023",
+        "IsMarkedForDeletion": false,
+        "to_Description": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductDescription(Product='5302',Language='EN')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductDescription(Product='5302',Language='EN')",
+                "type": "API_PRODUCT_SRV.A_ProductDescriptionType"
+              },
+              "Product": "5302",
+              "Language": "EN",
+              "ProductDescription": "Wheat beer 0.5 l bottle"
+            }
+          ]
+        },
+        "to_ProductUnitsOfMeasure": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5302',AlternativeUnit='PC')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5302',AlternativeUnit='PC')",
+                "type": "API_PRODUCT_SRV.A_ProductUnitsOfMeasureType"
+              },
+              "Product": "5302",
+              "AlternativeUnit": "PC",
+              "QuantityNumerator": "1",
+              "QuantityDenominator": "1",
+              "GrossWeight": "0.875",
+              "WeightUnit": "KG"
+            },
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5302',AlternativeUnit='CR')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5302',AlternativeUnit='CR')",
+                "type": "API_PRODUCT_SRV.A_ProductUnitsOfMeasureType"
+              },
+              "Product": "5302",
+              "AlternativeUnit": "CR",
+              "QuantityNumerator": "20",
+              "QuantityDenominator": "1",
+              "GrossWeight": "0.000",
+              "WeightUnit": "KG"
+            }
+          ]
+        },
+        "to_ProductStorage": {
+          "__metadata": {
+            "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductStorage('5302')",
+            "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductStorage('5302')",
+            "type": "API_PRODUCT_SRV.A_ProductStorageType"
+          },
+          "Product": "5302",
+          "StorageConditions": "",
+          "TemperatureConditionInd": "",
+          "TotalShelfLife": "180",
+          "MinRemainingShelfLife": "45"
+        },
+        "to_Plant": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductPlant(Product='5302',Plant='1010')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductPlant(Product='5302',Plant='1010')",
+                "type": "API_PRODUCT_SRV.A_ProductPlantType"
+              },
+              "Product": "5302",
+              "Plant": "1010",
+              "IsMarkedForDeletion": false,
+              "to_StorageLocation": {
+                "results": [
+                  {
+                    "Product": "5302",
+                    "Plant": "1010",
+                    "StorageLocation": "0001"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "__metadata": {
+          "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product('5401')",
+          "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product('5401')",
+          "type": "API_PRODUCT_SRV.A_ProductType"
+        },
+        "Product": "5401",
+        "ProductType": "HAWA",
+        "ProductOldID": "WI-075",
+        "ProductGroup": "BEV01",
+        "BaseUnit": "PC",
+        "GrossWeight": "1.350",
+        "NetWeight": "1.282",
+        "WeightUnit": "KG",
+        "MaterialVolume": "0.000",
+        "VolumeUnit": "",
+        "ProductStandardID": "4006543200014",
+        "IsMarkedForDeletion": false,
+        "to_Description": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductDescription(Product='5401',Language='EN')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductDescription(Product='5401',Language='EN')",
+                "type": "API_PRODUCT_SRV.A_ProductDescriptionType"
+              },
+              "Product": "5401",
+              "Language": "EN",
+              "ProductDescription": "Riesling white wine 0.75 l"
+            }
+          ]
+        },
+        "to_ProductUnitsOfMeasure": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5401',AlternativeUnit='PC')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5401',AlternativeUnit='PC')",
+                "type": "API_PRODUCT_SRV.A_ProductUnitsOfMeasureType"
+              },
+              "Product": "5401",
+              "AlternativeUnit": "PC",
+              "QuantityNumerator": "1",
+              "QuantityDenominator": "1",
+              "GrossWeight": "1.350",
+              "WeightUnit": "KG"
+            },
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5401',AlternativeUnit='CS')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5401',AlternativeUnit='CS')",
+                "type": "API_PRODUCT_SRV.A_ProductUnitsOfMeasureType"
+              },
+              "Product": "5401",
+              "AlternativeUnit": "CS",
+              "QuantityNumerator": "6",
+              "QuantityDenominator": "1",
+              "GrossWeight": "0.000",
+              "WeightUnit": "KG"
+            }
+          ]
+        },
+        "to_ProductStorage": {
+          "__metadata": {
+            "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductStorage('5401')",
+            "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductStorage('5401')",
+            "type": "API_PRODUCT_SRV.A_ProductStorageType"
+          },
+          "Product": "5401",
+          "StorageConditions": "",
+          "TemperatureConditionInd": "",
+          "TotalShelfLife": "0",
+          "MinRemainingShelfLife": "0"
+        },
+        "to_Plant": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductPlant(Product='5401',Plant='1010')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductPlant(Product='5401',Plant='1010')",
+                "type": "API_PRODUCT_SRV.A_ProductPlantType"
+              },
+              "Product": "5401",
+              "Plant": "1010",
+              "IsMarkedForDeletion": false,
+              "to_StorageLocation": {
+                "results": [
+                  {
+                    "Product": "5401",
+                    "Plant": "1010",
+                    "StorageLocation": "0001"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "__metadata": {
+          "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product('5501')",
+          "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_Product('5501')",
+          "type": "API_PRODUCT_SRV.A_ProductType"
+        },
+        "Product": "5501",
+        "ProductType": "HAWA",
+        "ProductOldID": "KM-100",
+        "ProductGroup": "BEV01",
+        "BaseUnit": "PC",
+        "GrossWeight": "1.050",
+        "NetWeight": "0.997",
+        "WeightUnit": "KG",
+        "MaterialVolume": "0.000",
+        "VolumeUnit": "",
+        "ProductStandardID": "4031234500010",
+        "IsMarkedForDeletion": false,
+        "to_Description": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductDescription(Product='5501',Language='EN')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductDescription(Product='5501',Language='EN')",
+                "type": "API_PRODUCT_SRV.A_ProductDescriptionType"
+              },
+              "Product": "5501",
+              "Language": "EN",
+              "ProductDescription": "Fresh milk 3.5% 1 l"
+            }
+          ]
+        },
+        "to_ProductUnitsOfMeasure": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5501',AlternativeUnit='PC')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5501',AlternativeUnit='PC')",
+                "type": "API_PRODUCT_SRV.A_ProductUnitsOfMeasureType"
+              },
+              "Product": "5501",
+              "AlternativeUnit": "PC",
+              "QuantityNumerator": "1",
+              "QuantityDenominator": "1",
+              "GrossWeight": "1.050",
+              "WeightUnit": "KG"
+            },
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5501',AlternativeUnit='CR')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductUnitsOfMeasure(Product='5501',AlternativeUnit='CR')",
+                "type": "API_PRODUCT_SRV.A_ProductUnitsOfMeasureType"
+              },
+              "Product": "5501",
+              "AlternativeUnit": "CR",
+              "QuantityNumerator": "12",
+              "QuantityDenominator": "1",
+              "GrossWeight": "0.000",
+              "WeightUnit": "KG"
+            }
+          ]
+        },
+        "to_ProductStorage": {
+          "__metadata": {
+            "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductStorage('5501')",
+            "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductStorage('5501')",
+            "type": "API_PRODUCT_SRV.A_ProductStorageType"
+          },
+          "Product": "5501",
+          "StorageConditions": "",
+          "TemperatureConditionInd": "02",
+          "TotalShelfLife": "10",
+          "MinRemainingShelfLife": "2"
+        },
+        "to_Plant": {
+          "results": [
+            {
+              "__metadata": {
+                "id": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductPlant(Product='5501',Plant='1710')",
+                "uri": "https://mock-s4.weber.example/sap/opu/odata/sap/API_PRODUCT_SRV/A_ProductPlant(Product='5501',Plant='1710')",
+                "type": "API_PRODUCT_SRV.A_ProductPlantType"
+              },
+              "Product": "5501",
+              "Plant": "1710",
+              "IsMarkedForDeletion": false,
+              "to_StorageLocation": {
+                "results": [
+                  {
+                    "Product": "5501",
+                    "Plant": "1710",
+                    "StorageLocation": "0001"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

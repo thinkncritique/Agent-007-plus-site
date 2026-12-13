@@ -1,0 +1,11 @@
+{
+  "template": "small_beverage_wholesaler",
+  "description": "Small beverage wholesaler: picking aisles, bulk storage, a cold room, a floor area for empties.",
+  "binNaming": "{aisle}-{level:2}-{slot:2}",
+  "defaultArea": {"id": "PICK", "description": "Picking area", "temperature": "ambient"},
+  "binDefaults": {"maxWeight": 50, "weightUnit": "KG"},
+  "productDefaults": {"baseUnit": "PCE"},
+  "chilledCategoryWords": ["dairy", "milk", "milch", "molkerei", "milchgetränke", "milchgetraenke", "yoghurt", "joghurt", "fresh"],
+  "perishableCategoryWords": ["dairy", "milk", "milch", "molkerei", "milchgetränke", "milchgetraenke", "juice", "saft", "fresh", "beer", "bier"],
+  "floorBinSuffix": "FLOOR"
+}
