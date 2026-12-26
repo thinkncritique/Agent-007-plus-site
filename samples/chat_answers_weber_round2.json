@@ -64,21 +64,21 @@
   "round": 2,
   "decisions": [
     {
-      "about": "product MM-400",
+      "about": "product CC-500",
       "field": "piecesPerPackingUnit",
       "value": 20,
       "note": "Anna: a crate holds 20 bottles; S/4HANA to be corrected"
     },
     {
-      "about": "product MM-400",
+      "about": "product CC-500",
       "field": "grossWeightPerPackingUnitKg",
-      "value": 9.0
+      "value": 10.8
     },
     {
-      "about": "product MM-400",
+      "about": "product CC-500",
       "field": "storageCondition",
       "value": "chilled",
-      "note": "label: keep at max. 8 °C"
+      "note": "Anna: sold chilled to kiosks, so it is kept in the cold room"
     },
     {
       "about": "product WA-151",
@@ -93,7 +93,7 @@
       "note": "empties are not managed in LGM"
     },
     {
-      "about": "stock MM-410@A-03-08",
+      "about": "stock CC-510@A-03-08",
       "field": "temperatureCheck",
       "value": "CHILL",
       "note": "Anna: make A-03-08 part of the chilled area"
@@ -130,5 +130,5 @@
     }
   ],
   "expressCutOff": "14:00",
-  "featureProduct": "MM-400"
+  "featureProduct": "CC-500"
 }

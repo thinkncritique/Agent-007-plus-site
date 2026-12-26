@@ -78,16 +78,16 @@ Example (the "Split columns" sample):
 
 | Round | Open questions | What happened |
 |---|---|---|
-| 1 | 15 (3 conflicts) | 20 vs 24 pieces per crate for MM-400, stock 210 vs 200 for WA-151, chilled MM-410 on an ambient shelf, fresh milk not set up for plant 1010, empties not in S/4HANA |
-| 2 | 3 | answers applied; MM-400 now known to be chilled, so its shelf A-03-07 is the next question |
+| 1 | 15 (3 conflicts) | 20 vs 24 pieces per crate for CC-500, stock 210 vs 200 for WA-151, CC-510 (kept chilled in S/4HANA) on an ambient shelf, fresh milk not set up for plant 1010, empties not in S/4HANA |
+| 2 | 3 | answers applied; CC-500 is sold chilled (Anna's answer), so its shelf A-03-07 is the next question |
 | 3 | 1, to the consultant | only "fresh milk not maintained for plant 1010" is left: a change in S/4HANA |
 
 Answer format (see `samples/chat_answers_weber_round2.json`):
 
 ```json
 {"round": 2, "decisions": [
-  {"about": "product MM-400", "field": "piecesPerPackingUnit", "value": 20},
-  {"about": "stock MM-410@A-03-08", "field": "temperatureCheck", "value": "CHILL"},
+  {"about": "product CC-500", "field": "piecesPerPackingUnit", "value": 20},
+  {"about": "stock CC-510@A-03-08", "field": "temperatureCheck", "value": "CHILL"},
   {"about": "product EMP-01", "field": "include", "value": "leave out"}]}
 ```
 

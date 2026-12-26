@@ -83,10 +83,19 @@ def test_every_value_has_source_and_status(name):
 
 @pytest.mark.parametrize("name", ["Inventory_free_text_location.xlsx",
                                   "Inventory_split_location.xlsx", "Lagerbestand_DE.xlsx"])
-def test_chilled_milk_is_never_guessed(name):
+def test_room_temperature_is_only_assumed(name):
+    """Nothing in the files says the cola is chilled: room temperature is an assumption the customer confirms."""
     model = build(name)
-    assert model.products["MM-400"]["storageCondition"].status == MISSING
-    assert any(q.about == "product MM-400" and q.field == "storageCondition" for q in model.questions)
+    v = model.products["CC-500"]["storageCondition"]
+    assert v.status == ASSUMED and v.value == "ambient"
+    q = next(q for q in model.questions if q.about == "products" and q.field == "storageCondition")
+    assert "CC-500" in q.text
+
+
+def test_dairy_is_never_guessed():
+    """Fresh milk without a storage condition and not in the cold room: asked, never assumed."""
+    model = build("Inventory_free_text_location.xlsx")
+    assert model.products["KM-100"]["storageCondition"].status == MISSING
 
 
 # ---------- free-text file ----------
@@ -104,20 +113,20 @@ def test_free_text_gaps(free_text):
     emp = stock_of(free_text, "EMP-01")[0]
     assert emp["bin"].status == ASSUMED and emp["bin"].value == "E-FLOOR"
     assert len(stock_of(free_text, "CO-033")) == 2 and "CO-033" in free_text.products
-    assert free_text.products["MM-410"]["bestBeforeTracking"].status == MISSING
-    assert free_text.products["MM-400"]["piecesPerPackingUnit"].status == MISSING
+    assert free_text.products["CC-510"]["bestBeforeTracking"].status == ASSUMED   # no dates, not perishable
+    assert free_text.products["CC-500"]["piecesPerPackingUnit"].status == MISSING
 
 
 # ---------- split-columns file ----------
 
 def test_split_missing_from_product_list(split):
-    assert split.products["MM-410"]["inProductList"].status == MISSING
-    assert split.products["MM-400"]["inProductList"].status == OK
+    assert split.products["CC-510"]["inProductList"].status == MISSING
+    assert split.products["CC-500"]["inProductList"].status == OK
 
 
 def test_split_weight_and_leading_zero(split):
-    assert split.products["MM-400"]["grossWeightPerPackingUnitKg"].status == MISSING
-    a = stock_of(split, "MM-400")[0]["bin"]
+    assert split.products["CC-500"]["grossWeightPerPackingUnitKg"].status == MISSING
+    a = stock_of(split, "CC-500")[0]["bin"]
     assert a.value == "A-03-07" and "leading zero" in (a.note or "")
     assert split.products["KM-100"]["storageCondition"].value == "chilled"
     pcs = stock_of(split, "WA-150")[0]["pieces"]
@@ -127,10 +136,10 @@ def test_split_weight_and_leading_zero(split):
 # ---------- German file ----------
 
 def test_german_formats(german):
-    mm = stock_of(german, "MM-400")[0]
+    mm = stock_of(german, "CC-500")[0]
     assert mm["quantity"].value == 6.0 and mm["unit"].value == "CR"
     assert mm["bestBefore"].value.isoformat() == "2026-12-20"
-    assert german.products["MM-400"]["grossWeightPerPackingUnitKg"].value == 9.0
-    assert german.products["MM-400"]["description"].value == "Müller Milch Schoko 400ml"
-    assert stock_of(german, "MM-400")[0]["bin"].value == "A-03-07"
+    assert german.products["CC-500"]["grossWeightPerPackingUnitKg"].value == 10.8
+    assert german.products["CC-500"]["description"].value == "Coca-Cola 0,5 l"
+    assert stock_of(german, "CC-500")[0]["bin"].value == "A-03-07"
     assert german.products["KM-100"]["storageCondition"].value == "chilled"  # stored in cold room K1

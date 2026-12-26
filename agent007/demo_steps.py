@@ -139,7 +139,7 @@ STEPS = [
                     "Agent 007+ from her files to the go-live.", "intro"),
     ("1 · Anna's files + SAP S/4HANA", "Agent 007+ reads Anna's stock list and the product data in S/4HANA. "
      "Where they disagree – 20 or 24 bottles in a crate? – it asks instead of guessing.", "r1"),
-    ("2 · Anna answers", "Anna answers in the chat. The model is rebuilt – and because the chocolate milk must be "
+    ("2 · Anna answers", "Anna answers in the chat. The model is rebuilt – and because Anna sells the Coca-Cola "
      "chilled, a new question appears: its shelf A-03-07 is not cooled.", "r2"),
     ("3 · Anna answers again", "Yes: A-03-07 becomes part of the cold room. One question is left, and only S/4HANA can "
      "fix it – after the agreed rounds it goes to the consultant.", "r3"),

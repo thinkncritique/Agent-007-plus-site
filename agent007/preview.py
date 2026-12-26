@@ -57,7 +57,7 @@ FIELD_WORDS = {
 
 
 def plain_answer(text: str) -> str:
-    """'product MM-400 / piecesPerPackingUnit = 20' -> 'MM-400: pieces per packing unit 20'."""
+    """'product CC-500 / piecesPerPackingUnit = 20' -> 'CC-500: pieces per packing unit 20'."""
     try:
         about, rest = text.split(" / ", 1)
         field, value = rest.split(" = ", 1)

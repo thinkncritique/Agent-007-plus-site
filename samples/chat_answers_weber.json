@@ -62,5 +62,5 @@
   ],
   "binNaming": "{aisle}-{level:2}-{slot:2}",
   "expressCutOff": "14:00",
-  "featureProduct": "MM-400"
+  "featureProduct": "CC-500"
 }

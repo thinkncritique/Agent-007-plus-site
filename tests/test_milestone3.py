@@ -53,9 +53,9 @@ def test_blueprint_adds_what_lgm_needs(bp):
     assert {"GR", "PACK"} <= set(bp.areas) and "GR-01" in bp.bins
     assert bp.work_centers["PACK-01"]["bufferBin"].value == "PACK-01"
     assert bp.settings["expressCutOff"].value == "14:00"
-    assert bp.settings["featureProduct"].value == "MM-400"
+    assert bp.settings["featureProduct"].value == "CC-500"
     fixed = {f["customerItem"].value: f["bin"].value for f in bp.fixed_bins}
-    assert fixed["MM-400"] == "A-03-07" and fixed["CO-033"] == "B-02-04"   # picking area before overflow
+    assert fixed["CC-500"] == "A-03-07" and fixed["CO-033"] == "B-02-04"   # picking area before overflow
     assert bp.bins["A-03-07"]["storageArea"].value == "CHILL"
     assert bp.bins["A-03-07"]["level"].value == "03"
 
@@ -92,7 +92,7 @@ def test_bin_name_rule_and_leading_zero():
 def test_chilled_on_warm_shelf_is_caught_in_round1():
     t, c = load_template(), json.loads(chat(1).read_text(encoding="utf-8"))
     m = complete_blueprint(build_model([FILE], t, c, MockS4(S4_DIR).read()), t, c)
-    assert any("MM-410" in x for x in check(m, "C08").items)
+    assert any("CC-510" in x for x in check(m, "C08").items)
 
 
 def test_cutoff_replay(bp):

@@ -59,7 +59,7 @@ def question(model, about, field):
 def test_reads_mock(s4):
     assert len(s4.products) == 15 and "1010" in s4.plants
     p = s4.products["4711"]
-    assert p.old_id == "MM-400" and p.base_unit == "PCE"
+    assert p.old_id == "CC-500" and p.base_unit == "PCE"
     assert p.units["CR"].base_per_unit == 24
     assert p.gross_weight_per_base is None          # 0.000 means not maintained
     assert s4.products["4712"].temperature_condition == "02"
@@ -102,27 +102,27 @@ def test_site_from_s4(split):
 # ---------- products: match, fill, conflict ----------
 
 def test_match_by_old_item_number(split):
-    v = split.products["MM-400"]["s4Product"]
+    v = split.products["CC-500"]["s4Product"]
     assert v.value == "4711" and v.status == OK and "ProductOldID" in v.source
 
 
 def test_pieces_per_crate_conflict_with_hint(split):
-    v = split.products["MM-400"]["piecesPerPackingUnit"]
+    v = split.products["CC-500"]["piecesPerPackingUnit"]
     assert v.status == CONFLICT and {o["value"] for o in v.options} == {20.0, 24.0}
-    q = question(split, "product MM-400", "piecesPerPackingUnit")
+    q = question(split, "product CC-500", "piecesPerPackingUnit")
     assert q.kind == "conflict" and q.fix_in == "S/4HANA" and q.suggestion == "20"
     assert "120 pieces" in q.text
-    mm = [s for s in split.stock if s["product"].value == "MM-400"][0]
+    mm = [s for s in split.stock if s["product"].value == "CC-500"][0]
     assert mm["pieces"].status == MISSING and "conflict" in mm["pieces"].note
 
 
 def test_value_missing_in_file_is_taken_from_s4(free_text):
-    v = free_text.products["MM-410"]["piecesPerPackingUnit"]
+    v = free_text.products["CC-510"]["piecesPerPackingUnit"]
     assert v.value == 20 and v.status == OK and v.source.startswith("S/4HANA product 4712")
 
 
 def test_s4_value_behind_stock_difference(free_text):
-    v = free_text.products["MM-400"]["stockCheck"]
+    v = free_text.products["CC-500"]["stockCheck"]
     assert v.status == CONFLICT and [o["value"] for o in v.options] == [144.0, 120.0]
     assert "with 20 per CRT both counts would match" in v.note
 
@@ -133,15 +133,15 @@ def test_weights_within_tolerance_are_not_conflicts(split):
 
 
 def test_chilled_from_s4_and_shelf_life(split):
-    p = split.products["MM-410"]
+    p = split.products["CC-510"]
     assert p["storageCondition"].value == "chilled" and p["storageCondition"].status == OK
     assert p["bestBeforeTracking"].value is True and "shelf life" in p["bestBeforeTracking"].note
-    assert p["description"].value == "Müller Milk Vanilla 400 ml"      # not in the product list
-    assert question(split, "product MM-410", "inProductList") is None
+    assert p["description"].value == "Coca-Cola Zero Sugar 500 ml"      # not in the product list
+    assert question(split, "product CC-510", "inProductList") is None
 
 
 def test_chilled_product_on_ambient_shelf(split):
-    s = next(s for s in split.stock if s["product"].value == "MM-410")
+    s = next(s for s in split.stock if s["product"].value == "CC-510")
     assert s["temperatureCheck"].status == CONFLICT
     q = question(split, f"stock {s.key}", "temperatureCheck")
     assert q.suggestion == "CHILL" and "A-03-08" in q.text
@@ -193,13 +193,13 @@ def test_packing_unit_conflict(german):
 def test_round2_applies_answers_and_asks_the_next_question(s4):
     m = build("Inventory_split_location.xlsx", s4, 2)
     assert m.round == 2 and "EMP-01" not in m.products
-    mm = m.products["MM-400"]
+    mm = m.products["CC-500"]
     assert mm["piecesPerPackingUnit"].value == 20 and mm["piecesPerPackingUnit"].source == "chat answer"
     assert mm["stockCheck"].status == OK                   # 6 crates x 20 = 120 = S/4HANA
     assert m.products["WA-151"]["stockCheck"].value == 200
     assert m.bins["A-03-08"]["storageArea"].value == "CHILL"
-    # now that MM-400 is known to be chilled, its shelf A-03-07 is the next problem
-    q = question(m, "stock MM-400@A-03-07", "temperatureCheck")
+    # now that CC-500 is known to be chilled, its shelf A-03-07 is the next problem
+    q = question(m, "stock CC-500@A-03-07", "temperatureCheck")
     assert q is not None and q.owner == "customer"
     assert not [a for a in m.applied_answers if a.startswith("not used")]
 
@@ -214,5 +214,5 @@ def test_round3_hands_the_rest_to_the_consultant(s4):
 
 def test_without_s4_milestone1_is_unchanged():
     m = build_model([FIXTURES / "Inventory_split_location.xlsx"], load_template(), chat(1))
-    assert "s4Product" not in m.products["MM-400"].fields
+    assert "s4Product" not in m.products["CC-500"].fields
     assert m.summary()["conflict"] == 0

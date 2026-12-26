@@ -9,7 +9,7 @@
         },
         "Product": "4711",
         "ProductType": "HAWA",
-        "ProductOldID": "MM-400",
+        "ProductOldID": "CC-500",
         "ProductGroup": "BEV01",
         "BaseUnit": "PC",
         "GrossWeight": "0.000",
@@ -17,7 +17,7 @@
         "WeightUnit": "KG",
         "MaterialVolume": "0.000",
         "VolumeUnit": "",
-        "ProductStandardID": "4025500111111",
+        "ProductStandardID": "2000000047110",
         "IsMarkedForDeletion": false,
         "to_Description": {
           "results": [
@@ -29,7 +29,7 @@
               },
               "Product": "4711",
               "Language": "EN",
-              "ProductDescription": "Müller Milk Chocolate 400 ml"
+              "ProductDescription": "Coca-Cola Classic 500 ml"
             }
           ]
         },
@@ -107,15 +107,15 @@
         },
         "Product": "4712",
         "ProductType": "HAWA",
-        "ProductOldID": "MM-410",
+        "ProductOldID": "CC-510",
         "ProductGroup": "BEV01",
         "BaseUnit": "PC",
-        "GrossWeight": "0.450",
+        "GrossWeight": "0.540",
         "NetWeight": "0.427",
         "WeightUnit": "KG",
         "MaterialVolume": "0.000",
         "VolumeUnit": "",
-        "ProductStandardID": "4025500111128",
+        "ProductStandardID": "2000000047127",
         "IsMarkedForDeletion": false,
         "to_Description": {
           "results": [
@@ -127,7 +127,7 @@
               },
               "Product": "4712",
               "Language": "EN",
-              "ProductDescription": "Müller Milk Vanilla 400 ml"
+              "ProductDescription": "Coca-Cola Zero Sugar 500 ml"
             }
           ]
         },

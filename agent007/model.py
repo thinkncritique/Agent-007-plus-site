@@ -71,7 +71,7 @@ class Record:
 @dataclass
 class Question:
     id: str
-    about: str  # e.g. "product MM-400"
+    about: str  # e.g. "product CC-500"
     field: str
     text: str
     suggestion: Optional[str] = None
