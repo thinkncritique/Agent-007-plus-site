@@ -5,62 +5,114 @@
 <title>Agent 007+ · Warehouse model builder for SAP LGM</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-  :root { --ink: #1d2433; --muted: #6b7280; --line: #e3e6ec; --brand: #1e3a8a; }
+  /* SAP Fiori "Horizon" look, as in the SAP LGM playground. Font 72 from SAP's theming package, Arial as fallback. */
+  @font-face { font-family: "72"; font-weight: 400; font-display: swap;
+    src: local("72"), url("https://cdn.jsdelivr.net/npm/@sap-theming/theming-base-content/content/Base/baseLib/sap_base_fiori/fonts/72-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "72"; font-weight: 700; font-display: swap;
+    src: local("72-Bold"), url("https://cdn.jsdelivr.net/npm/@sap-theming/theming-base-content/content/Base/baseLib/sap_base_fiori/fonts/72-Bold.woff2") format("woff2"); }
+  :root {
+    --sapBrand: #0070f2; --sapLink: #0064d9; --sapText: #1d2d3e; --sapText2: #556b82; --sapBg: #f5f6f7;
+    --sapLine: #e5e5e5; --sapField: #bcc3ca; --ink: var(--sapText); --muted: var(--sapText2); --line: var(--sapLine); --brand: var(--sapBrand);
+    --shadow: 0 0 0.125rem rgba(34,53,72,.15), 0 0.125rem 0.5rem rgba(34,53,72,.15);
+  }
   * { box-sizing: border-box; }
-  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; color: var(--ink); background: #f5f6f8; }
-  header { background: var(--brand); color: #fff; padding: 18px 28px; }
-  header h1 { margin: 0 0 4px; font-size: 22px; }
-  header p { margin: 0; opacity: .85; font-size: 14px; }
-  main { padding: 20px 28px; max-width: 1300px; margin: 0 auto; }
-  section { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; margin-bottom: 16px; }
-  h2 { font-size: 16px; margin: 0 0 10px; }
-  textarea { width: 100%; height: 110px; font-family: ui-monospace, monospace; font-size: 12px; }
-  button { background: var(--brand); color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; font-size: 14px; cursor: pointer; margin: 2px 6px 2px 0; }
-  button.secondary { background: #fff; color: var(--brand); border: 1px solid var(--brand); }
-  button:disabled { opacity: .5; cursor: wait; }
-  .chips span { display: inline-block; margin-right: 8px; padding: 3px 10px; border-radius: 12px; font-size: 13px; }
-  .ok { background: #e7f4e4; color: #27500a; }
-  .assumed { background: #fdf1dc; color: #7a4a06; }
-  .missing { background: #fbe4e4; color: #8a1f1f; }
-  .conflict { background: #ece9fb; color: #3c3489; }
-  table { border-collapse: collapse; width: 100%; font-size: 13px; }
-  th, td { border-bottom: 1px solid #eceef2; padding: 5px 6px; text-align: left; vertical-align: top; }
-  th { background: #f3f4f7; position: sticky; top: 0; }
+  body { font-family: "72", "72full", Arial, Helvetica, sans-serif; margin: 0; color: var(--sapText); background: var(--sapBg); font-size: 14px; }
+
+  /* shell bar */
+  .shell { height: 52px; background: #fff; display: flex; align-items: center; gap: 14px; padding: 0 16px;
+           box-shadow: 0 0 0.125rem rgba(34,53,72,.15), 0 0.125rem 0.25rem rgba(34,53,72,.15); position: relative; z-index: 2; }
+  .shell img { height: 32px; display: block; }
+  .shell .prod { font-size: 16px; font-weight: 700; color: var(--sapText); }
+  .shell .sub { font-size: 14px; color: var(--sapText2); }
+  .shell .grow { flex: 1; }
+  .shell .avatar { width: 32px; height: 32px; border-radius: 50%; background: #d1efff; color: #0040b0; font-size: 12px; font-weight: 700;
+                   display: flex; align-items: center; justify-content: center; }
+
+  /* page header with the tab bar (like an object page) */
+  .pagehead { background: #fff; padding: 16px 32px 0; border-bottom: 1px solid var(--sapLine); }
+  .pagehead h1 { margin: 0; font-size: 20px; font-weight: 700; }
+  .pagehead p { margin: 4px 0 0; color: var(--sapText2); font-size: 14px; max-width: 1100px; }
+  .pagehead .disclaimer { font-size: 12px; margin-top: 6px; }
+  .tabs { display: flex; gap: 8px; margin-top: 12px; }
+  .tabs button { background: none; color: var(--sapText2); border: 0; border-radius: 0; padding: 12px 8px 10px; margin: 0;
+                 border-bottom: 3px solid transparent; font-size: 14px; font-weight: 700; }
+  .tabs button:hover { color: var(--sapLink); background: none; }
+  .tabs button.active { color: var(--sapLink); border-bottom-color: var(--sapLink); background: none; }
+
+  main { padding: 16px 32px 24px; max-width: 1340px; margin: 0 auto; }
+  section { background: #fff; border-radius: 12px; box-shadow: var(--shadow); padding: 16px 20px; margin-bottom: 16px; border: 0; }
+  h2 { font-size: 16px; font-weight: 700; margin: 0 0 10px; }
+  textarea { width: 100%; height: 110px; font-family: "72Mono", ui-monospace, Consolas, monospace; font-size: 12px; border: 1px solid var(--sapField);
+             border-radius: 6px; padding: 8px; color: var(--sapText); }
+  textarea:focus, input:focus { outline: 2px solid var(--sapLink); outline-offset: 1px; }
+  input[type=text], input:not([type]) { border: 1px solid var(--sapField); border-radius: 6px; padding: 5px 8px; font: inherit; }
+
+  /* buttons: emphasized and default */
+  button { background: var(--sapBrand); color: #fff; border: 1px solid var(--sapBrand); border-radius: 8px; padding: 0 14px; height: 36px;
+           font: inherit; font-weight: 700; cursor: pointer; margin: 2px 6px 2px 0; }
+  button:hover { background: #0064d9; }
+  button.secondary { background: #fff; color: var(--sapLink); border: 1px solid var(--sapField); }
+  button.secondary:hover { background: #eaecee; }
+  button:disabled { opacity: .4; cursor: wait; }
+  input[type=file]::file-selector-button { background: #fff; color: #0064d9; border: 1px solid #bcc3ca; border-radius: 8px;
+    height: 36px; padding: 0 14px; font: inherit; font-weight: 700; cursor: pointer; margin-right: 10px; }
+
+  /* object status colours (Horizon semantic colours) */
+  .chips span { display: inline-block; margin-right: 8px; padding: 2px 8px; border-radius: 4px; font-size: 13px; font-weight: 700; }
+  .ok { background: #f5fae5; color: #256f3a; }
+  .assumed { background: #fff8d6; color: #b44f00; }
+  .missing { background: #ffeaf4; color: #aa0808; }
+  .conflict { background: #f1ecff; color: #5d36ff; }
+
+  /* tables: responsive-table style */
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid var(--sapLine); padding: 8px; text-align: left; vertical-align: top; }
+  th { background: #fff; color: var(--sapText2); font-weight: 400; position: sticky; top: 0; border-bottom: 1px solid #a8b2bd; }
+  tr:hover td { background: #f5f6f7; }
   td.ok, td.assumed, td.missing, td.conflict { cursor: help; }
   .scroll { max-height: 420px; overflow: auto; }
   ol { margin: 0; padding-left: 22px; }
   li { margin-bottom: 5px; }
-  .muted { color: var(--muted); font-size: 12px; }
-  #status { font-size: 13px; color: var(--muted); }
-  #error { color: #8a1f1f; font-size: 13px; }
+  .muted { color: var(--sapText2); font-size: 12px; }
+  #status { font-size: 13px; color: var(--sapText2); }
+  #error { color: #aa0808; font-size: 13px; }
   .legend span { margin-right: 10px; }
-  .tabs { display: flex; gap: 6px; margin-bottom: 14px; }
-  .tabs button { background: #fff; color: var(--brand); border: 1px solid var(--brand); border-radius: 18px; padding: 7px 16px; }
-  .tabs button.active { background: var(--brand); color: #fff; }
+
+  /* guided demo */
   #demoTab .stage { min-height: 360px; }
   #demoTab h2.dtitle { font-size: 20px; margin: 4px 0 6px; }
-  #demoTab .narr { font-size: 15px; font-style: italic; color: #374151; margin: 0 0 10px; }
-  #demoTab .dsum { font-size: 14px; font-weight: 600; margin: 8px 0; }
-  .progress { height: 6px; background: #e3e6ec; border-radius: 3px; overflow: hidden; margin-bottom: 8px; }
-  .progress div { height: 100%; background: var(--brand); width: 0; transition: width .3s; }
-  .nextbar { position: sticky; bottom: 0; background: #fff; padding: 12px 0 4px; border-top: 1px solid var(--line); margin-top: 10px; }
-  .bignext { font-size: 17px; padding: 11px 28px; border-radius: 8px; }
-  td.s-pass, td.s-match { color: #27500a; font-weight: 600; }
-  td.s-fail, td.s-mismatch, td.s-blocked, td.s-missing { color: #8a1f1f; font-weight: 600; }
-  td.s-warn, td.s-conflict, td.s-to { color: #3c3489; font-weight: 600; }
-  iframe.doc { width: 100%; height: 720px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  #demoTab .narr { font-size: 15px; font-style: italic; color: var(--sapText2); margin: 0 0 10px; }
+  #demoTab .dsum { font-size: 14px; font-weight: 700; margin: 8px 0; }
+  .progress { height: 4px; background: #e5e5e5; border-radius: 2px; overflow: hidden; margin-bottom: 8px; }
+  .progress div { height: 100%; background: var(--sapBrand); width: 0; transition: width .3s; }
+  .nextbar { position: sticky; bottom: 0; background: #fff; padding: 10px 0 2px; border-top: 1px solid var(--sapLine); margin-top: 10px;
+             display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
+  .bignext { font-size: 14px; height: 36px; padding: 0 20px; }
+  td.s-pass, td.s-match { color: #256f3a; font-weight: 700; }
+  td.s-fail, td.s-mismatch, td.s-blocked, td.s-missing { color: #aa0808; font-weight: 700; }
+  td.s-warn, td.s-conflict, td.s-to { color: #b44f00; font-weight: 700; }
+  td.s-assumed { color: #b44f00; font-weight: 700; }
+  iframe.doc { width: 100%; height: 720px; border: 1px solid var(--sapLine); border-radius: 12px; background: #fff; }
 </style>
 </head>
 <body>
-<header>
-  <h1>Agent 007+ · Spin up a warehouse in SAP LGM in hours, not weeks</h1>
-  <p>Milestones 1–3: a warehouse manager's own files + SAP S/4HANA data → a checked blueprint, the client's approval, LGM import files in load order, export comparison, smoke test and a readiness report the consultant signs. Team D.</p>
+<header class="shell">
+  <img src="assets/sap-logo.png" alt="SAP">
+  <span class="prod">Agent 007+</span>
+  <span class="sub">Warehouse setup for SAP Logistics Management</span>
+  <span class="grow"></span>
+  <span class="avatar" title="Team D">TD</span>
 </header>
-<main>
-  <div class="tabs">
-    <button id="tabDemo" class="active">▶ Demo</button>
+<div class="pagehead">
+  <h1>Spin up a warehouse in SAP LGM in hours, not weeks</h1>
+  <p>A warehouse manager's own files + SAP S/4HANA data → a checked blueprint, the client's approval, LGM import files in load order, export comparison, smoke test and a readiness report the consultant signs.</p>
+  <p class="disclaimer">Student project by Team D for the SAP × Saarland University case study – not an SAP product. LGM is simulated.</p>
+  <nav class="tabs">
+    <button id="tabDemo" class="active">Demo</button>
     <button id="tabOwn">Try your own files</button>
-  </div>
+  </nav>
+</div>
+<main>
   <div id="demoTab">
     <section class="stage">
       <div class="progress"><div id="dBar"></div></div>
@@ -166,7 +218,7 @@ async function boot() {
     await py.runPythonAsync("import sys; sys.path.insert(0, '/app'); import agent007.builder");
     status.textContent = "Ready.";
     buildBtn.disabled = false;
-    dNext.disabled = false; dNext.textContent = "Next ▶";
+    dNext.disabled = false; dNext.textContent = "Next";
   } catch (e) {
     status.textContent = "";
     err.textContent = "Could not start: " + e.message;
@@ -266,7 +318,7 @@ json.dumps(DEMO.step(STEP), ensure_ascii=False, default=str)
     const bodyEl = document.getElementById("dBody");
     bodyEl.innerHTML = body;
     if (r.html) bodyEl.querySelector("iframe").srcdoc = r.html;
-    dNext.textContent = r.step === r.of ? "Start again ↺" : "Next ▶";
+    dNext.textContent = r.step === r.of ? "Start again" : "Next";
   } catch (e) {
     de.textContent = "Step failed: " + e.message.split("\n").slice(-2).join(" ");
     demoStep -= 1; dNext.textContent = "Try again";

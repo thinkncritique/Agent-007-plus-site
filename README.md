@@ -37,6 +37,8 @@ python -m agent007 confirm runs/weber liveSmoke --by "Warehouse team"
 python -m agent007 signoff runs/weber --by "Consultant Conrad"
 ```
 
+The page uses the SAP Fiori Horizon look (shell bar with the SAP logo in `assets/sap-logo.png`, font 72 from SAP's theming package with Arial as fallback). It is a student project, not an SAP product, and says so in the page header.
+
 The web page opens on a **Demo** tab: the Weber Beverages mission in 13 steps, from Anna's files to
 Conrad's signature – only click *Next* (or press →). Every step runs the real code (`agent007/demo_steps.py`)
 with a simulated LGM. The tab *Try your own files* has the same route as buttons (section 4, go-live).
