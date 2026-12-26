@@ -34,14 +34,45 @@
   #status { font-size: 13px; color: var(--muted); }
   #error { color: #8a1f1f; font-size: 13px; }
   .legend span { margin-right: 10px; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+  .tabs button { background: #fff; color: var(--brand); border: 1px solid var(--brand); border-radius: 18px; padding: 7px 16px; }
+  .tabs button.active { background: var(--brand); color: #fff; }
+  #demoTab .stage { min-height: 360px; }
+  #demoTab h2.dtitle { font-size: 20px; margin: 4px 0 6px; }
+  #demoTab .narr { font-size: 15px; font-style: italic; color: #374151; margin: 0 0 10px; }
+  #demoTab .dsum { font-size: 14px; font-weight: 600; margin: 8px 0; }
+  .progress { height: 6px; background: #e3e6ec; border-radius: 3px; overflow: hidden; margin-bottom: 8px; }
+  .progress div { height: 100%; background: var(--brand); width: 0; transition: width .3s; }
+  .nextbar { position: sticky; bottom: 0; background: #fff; padding: 12px 0 4px; border-top: 1px solid var(--line); margin-top: 10px; }
+  .bignext { font-size: 17px; padding: 11px 28px; border-radius: 8px; }
+  td.s-pass, td.s-match { color: #27500a; font-weight: 600; }
+  td.s-fail, td.s-mismatch, td.s-blocked, td.s-missing { color: #8a1f1f; font-weight: 600; }
+  td.s-warn, td.s-conflict, td.s-to { color: #3c3489; font-weight: 600; }
+  iframe.doc { width: 100%; height: 720px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
 </style>
 </head>
 <body>
 <header>
   <h1>Agent 007+ · Spin up a warehouse in SAP LGM in hours, not weeks</h1>
-  <p>Milestone 1: a warehouse manager's own files → one warehouse model in which every value says where it came from. Team D.</p>
+  <p>Milestones 1–3: a warehouse manager's own files + SAP S/4HANA data → a checked blueprint, the client's approval, LGM import files in load order, export comparison, smoke test and a readiness report the consultant signs. Team D.</p>
 </header>
 <main>
+  <div class="tabs">
+    <button id="tabDemo" class="active">▶ Demo</button>
+    <button id="tabOwn">Try your own files</button>
+  </div>
+  <div id="demoTab">
+    <section class="stage">
+      <div class="progress"><div id="dBar"></div></div>
+      <p class="muted" id="dCount">Weber Beverages · simulated LGM · press Next (or the → key)</p>
+      <h2 class="dtitle" id="dTitle">Agent 007+ · Licensed to kill time</h2>
+      <p class="narr" id="dText">A guided run through the whole mission, from a warehouse manager's files to the consultant's signature. Every step runs the real code.</p>
+      <p class="dsum" id="dSum"></p>
+      <div id="dBody"></div>
+      <div class="nextbar"><button class="bignext" id="dNext" disabled>Loading Python…</button> <span id="dErr" class="muted"></span></div>
+    </section>
+  </div>
+  <div id="ownTab" style="display:none">
   <section>
     <h2>1. Choose files</h2>
     <p class="muted">Everything runs in your browser (Python via Pyodide). Your files are not uploaded anywhere.</p>
@@ -52,18 +83,55 @@
       <button class="secondary sample" data-file="Inventory_split_location.xlsx">Split columns + product list</button>
       <button class="secondary sample" data-file="Lagerbestand_DE.xlsx">German file</button>
     </p>
-    <h2>2. Chat answers (optional)</h2>
-    <p class="muted">Answers from the guided questions, as JSON. Pre-filled with the Weber Beverages example; clear it to see the model without them.</p>
+    <h2>2. SAP S/4HANA</h2>
+    <p><label><input type="checkbox" id="s4" checked> Include SAP S/4HANA data</label>
+       <span class="muted">(mock data for Weber Beverages, plant 1010, in the format of the standard APIs API_PRODUCT_SRV and API_MATERIAL_STOCK_SRV; read only)</span></p>
+    <h2>3. Chat answers (optional)</h2>
+    <p class="muted">Answers from the guided questions, as JSON. Round 1 is the first chat; rounds 2 and 3 add the customer's answers to the open questions (made for the "Split columns" sample). Clear the box to see the model without answers.</p>
+    <p>
+      <button class="secondary round" data-file="samples/chat_answers_weber.json">Round 1</button>
+      <button class="secondary round" data-file="samples/chat_answers_weber_round2.json">Round 2: answers</button>
+      <button class="secondary round" data-file="samples/chat_answers_weber_round3.json">Round 3: more answers</button>
+      <button class="secondary round" data-file="samples/chat_answers_weber_round4.json">Round 4: consultant decides</button>
+    </p>
     <textarea id="chat"></textarea>
     <p><button id="build" disabled>Build model</button> <span id="status">Loading Python…</span> <span id="error"></span></p>
   </section>
+  <section id="golive" style="display:none">
+    <h2>4. Go-live (milestone 3)</h2>
+    <p class="muted">Door three, import files, step-by-step check in LGM, smoke test and sign-off. Agent 007+ never writes to LGM:
+      a person runs the imports. Here, <b>LGM is simulated</b> from Agent 007+'s own files, so the route can be tried without a system.</p>
+    <div id="gates" class="muted"></div>
+    <p>
+      <button class="secondary" id="gPreview">Open preview</button>
+      Client <input id="gClient" value="Anna" size="8"> <button id="gApprove">Approve preview</button>
+      <button id="gExport">Create import files (.zip)</button>
+    </p>
+    <p>
+      <label><input type="checkbox" id="gDrop"> leave bin A-03-07 out, to see a mismatch</label>
+      <button id="gSim">Simulate LGM import + verify + smoke test</button>
+    </p>
+    <p>
+      Person <input id="gPerson" value="Warehouse team" size="12"> <button class="secondary" id="gConfirm">Confirm cut-off rule and live test</button>
+      <button class="secondary" id="gReport">Open readiness report</button>
+      Consultant <input id="gConsultant" value="Consultant Conrad" size="14"> <button id="gSign">Sign off</button>
+    </p>
+    <div id="gOut" class="muted"></div>
+  </section>
   <div id="result"></div>
+  </div>
   <p class="muted">Source code and documentation: see the GitHub repository. Hover any value to see its source.</p>
 </main>
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
 <script>
-const MODULES = ["__init__.py", "units.py", "ingest.py", "locations.py", "model.py", "builder.py"];
+const MODULES = ["__init__.py", "units.py", "ingest.py", "locations.py", "model.py", "s4.py", "reconcile.py", "builder.py",
+                 "blueprint.py", "checks.py", "preview.py", "lgm_files.py", "smoke.py", "report.py", "pipeline.py",
+                 "demo_steps.py"];
+const DEMO_SAMPLES = ["chat_answers_weber.json", "chat_answers_weber_round2.json", "chat_answers_weber_round3.json",
+                      "chat_answers_weber_round4.json"];
+const S4_DIR = "SAP S4 Hana Templates/Claude Simulated/";
+const S4_FILES = ["s4_products.json", "s4_stock.json", "s4_plants.json"];
 const SAMPLE_DIR = "Tenant Data Inventory Templates/Claude Simulated Files/";
 const status = document.getElementById("status"), err = document.getElementById("error");
 const buildBtn = document.getElementById("build");
@@ -89,12 +157,20 @@ async function boot() {
     for (const m of MODULES) py.FS.writeFile(`/app/agent007/${m}`, await fetchText(`agent007/${m}`));
     py.FS.writeFile("/app/agent007/templates/small_beverage_wholesaler.json",
                     await fetchText("agent007/templates/small_beverage_wholesaler.json"));
+    py.FS.mkdirTree("/app/s4mock");
+    for (const f of S4_FILES) py.FS.writeFile(`/app/s4mock/${f}`, await fetchText(S4_DIR + f));
+    py.FS.mkdirTree("/app/samples"); py.FS.mkdirTree("/app/files");
+    for (const f of DEMO_SAMPLES) py.FS.writeFile(`/app/samples/${f}`, await fetchText(`samples/${f}`));
+    const xr = await fetch(encodeURI(SAMPLE_DIR + "Inventory_split_location.xlsx"));
+    py.FS.writeFile("/app/files/Inventory_split_location.xlsx", new Uint8Array(await xr.arrayBuffer()));
     await py.runPythonAsync("import sys; sys.path.insert(0, '/app'); import agent007.builder");
     status.textContent = "Ready.";
     buildBtn.disabled = false;
+    dNext.disabled = false; dNext.textContent = "Next ▶";
   } catch (e) {
     status.textContent = "";
     err.textContent = "Could not start: " + e.message;
+    dNext.textContent = "Could not start"; document.getElementById("dErr").textContent = e.message;
   }
 }
 
@@ -108,6 +184,14 @@ document.querySelectorAll(".sample").forEach(b => b.onclick = async () => {
     status.textContent = `Sample chosen: ${b.dataset.file}`;
     if (py) buildBtn.click();
   } catch (e) { err.textContent = "Could not load sample: " + e.message; }
+});
+document.querySelectorAll(".round").forEach(b => b.onclick = async () => {
+  err.textContent = "";
+  try {
+    document.getElementById("chat").value = await fetchText(b.dataset.file);
+    status.textContent = `Answers loaded: ${b.textContent}`;
+    if (py && (sampleFile || document.getElementById("files").files.length)) buildBtn.click();
+  } catch (e) { err.textContent = "Could not load answers: " + e.message; }
 });
 document.getElementById("files").onchange = () => { sampleFile = null; };
 
@@ -128,13 +212,18 @@ buildBtn.onclick = async () => {
     const paths = inputs.map(f => { py.FS.writeFile("/in/" + f.name, f.data); return "/in/" + f.name; });
     py.globals.set("PATHS", py.toPy(paths));
     py.globals.set("CHAT", chat);
+    py.globals.set("USE_S4", document.getElementById("s4").checked);
     const out = await py.runPythonAsync(`
 import json
 from agent007.builder import build_model, load_template
-model = build_model(list(PATHS), load_template(), json.loads(CHAT) if CHAT else None)
+from agent007.s4 import MockS4
+s4 = MockS4("/app/s4mock").read() if USE_S4 else None
+model = build_model(list(PATHS), load_template(), json.loads(CHAT) if CHAT else None, s4)
 json.dumps(model.to_dict(), ensure_ascii=False)
 `);
     render(JSON.parse(out), inputs.map(f => f.name));
+    py.FS.writeFile("/in/chat.json", chat || "{}");
+    await goLive("plan");
     status.textContent = "Done.";
   } catch (e) {
     err.textContent = "Build failed: " + e.message.split("\n").slice(-2).join(" ");
@@ -142,10 +231,137 @@ json.dumps(model.to_dict(), ensure_ascii=False)
   } finally { buildBtn.disabled = false; }
 };
 
+// ---------- guided demo ----------
+const dNext = document.getElementById("dNext");
+let demoStep = -1, demoTotal = 13;
+function statusClass(v) { return "s-" + String(v).split(" ")[0]; }
+async function demoNext() {
+  const de = document.getElementById("dErr");
+  de.textContent = "";
+  demoStep = demoStep + 1 >= demoTotal ? 0 : demoStep + 1;
+  dNext.disabled = true; dNext.textContent = "Working…";
+  try {
+    py.globals.set("STEP", demoStep);
+    const r = JSON.parse(await py.runPythonAsync(`
+import json
+from agent007.demo_steps import DemoSession
+if STEP == 0 or "DEMO" not in globals():
+    DEMO = DemoSession("/app/files", "/app/samples", "/app/s4mock", "/demo")
+json.dumps(DEMO.step(STEP), ensure_ascii=False, default=str)
+`));
+    demoTotal = r.of;
+    document.getElementById("dBar").style.width = `${100 * r.step / r.of}%`;
+    document.getElementById("dCount").textContent = `Step ${r.step} of ${r.of} · Weber Beverages · LGM simulated`;
+    document.getElementById("dTitle").textContent = r.title;
+    document.getElementById("dText").textContent = r.text;
+    document.getElementById("dSum").textContent = r.summary || "";
+    let body = "";
+    if (r.table && r.table.rows.length) {
+      body += `<div class="scroll"><table><tr>${r.table.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr>` +
+        r.table.rows.map(row => "<tr>" + row.map((c, i) => `<td class="${i === 1 ? statusClass(c) : ""}">${esc(c)}</td>`).join("") + "</tr>").join("") +
+        "</table></div>";
+    }
+    if (r.list && r.list.length) body += `<p class="muted">${r.list.map(esc).join("<br>")}</p>`;
+    if (r.html) body += `<iframe class="doc" title="${esc(r.title)}"></iframe>`;
+    const bodyEl = document.getElementById("dBody");
+    bodyEl.innerHTML = body;
+    if (r.html) bodyEl.querySelector("iframe").srcdoc = r.html;
+    dNext.textContent = r.step === r.of ? "Start again ↺" : "Next ▶";
+  } catch (e) {
+    de.textContent = "Step failed: " + e.message.split("\n").slice(-2).join(" ");
+    demoStep -= 1; dNext.textContent = "Try again";
+  } finally { dNext.disabled = false; }
+}
+dNext.onclick = demoNext;
+document.addEventListener("keydown", ev => {
+  if (document.getElementById("demoTab").style.display !== "none" && (ev.key === "ArrowRight" || ev.key === "Enter")
+      && !dNext.disabled && ev.target.tagName !== "TEXTAREA" && ev.target.tagName !== "INPUT") { ev.preventDefault(); demoNext(); }
+});
+document.getElementById("tabDemo").onclick = () => {
+  document.getElementById("demoTab").style.display = ""; document.getElementById("ownTab").style.display = "none";
+  document.getElementById("tabDemo").classList.add("active"); document.getElementById("tabOwn").classList.remove("active");
+};
+document.getElementById("tabOwn").onclick = () => {
+  document.getElementById("demoTab").style.display = "none"; document.getElementById("ownTab").style.display = "";
+  document.getElementById("tabOwn").classList.add("active"); document.getElementById("tabDemo").classList.remove("active");
+};
+
+async function goLive(action, arg) {
+  const g = document.getElementById("golive"), o = document.getElementById("gOut");
+  g.style.display = "";
+  py.globals.set("ACTION", action);
+  py.globals.set("ARG", arg ?? "");
+  try {
+    const res = JSON.parse(await py.runPythonAsync(`
+import json, shutil, io, zipfile, base64
+from pathlib import Path
+from agent007.pipeline import Run, GateClosed
+out = {}
+try:
+    if ACTION == "plan":
+        shutil.rmtree("/run", ignore_errors=True)
+        files = [str(p) for p in Path("/in").glob("*") if p.name != "chat.json"]
+        run = Run.create("/run", files, "/in/chat.json", "/app/s4mock" if USE_S4 else None)
+        out["msg"] = "Blueprint version " + run.plan()["version"]
+    run = Run("/run")
+    if ACTION == "approve":
+        out["msg"] = "Approved by " + run.approve(ARG)["by"]
+    elif ACTION == "export":
+        steps = run.export()
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:
+            for p in sorted(Path("/run/import").glob("*")):
+                z.write(p, "import/" + p.name)
+        out["zip"] = base64.b64encode(buf.getvalue()).decode()
+        out["msg"] = f"{len(steps)} steps: " + "; ".join(f"{s['no']} {s['title']}" for s in steps)
+    elif ACTION == "simulate":
+        exp = run.simulate_lgm("A-03-07" if ARG == "drop" else None)
+        res = run.verify(exp)
+        out["msg"] = "Load steps: " + "; ".join(f"{s['step']} {s['status']}" + (f" (missing {', '.join(s['missing'][:2])})" if s['missing'] else "") for s in res["plan"]) + \
+            f" · Smoke test on {res['smoke']['basis']}: {res['smoke']['status']} (" + ", ".join(f"{t['id']} {t['status']}" for t in res["smoke"]["tests"]) + ")"
+    elif ACTION == "confirm":
+        run.confirm("step7", ARG, "confirmed on the web page")
+        run.confirm("liveSmoke", ARG, "SIMULATED on the web page")
+        out["msg"] = "Confirmed by " + ARG
+    elif ACTION == "signoff":
+        out["msg"] = run.signoff(ARG)["status"]
+    if ACTION == "preview":
+        out["html"] = Path("/run/preview.html").read_text(encoding="utf-8")
+    rep = run.report()
+    out["gates"] = rep["gates"]; out["status"] = rep["status"]
+    if ACTION in ("report", "signoff"):
+        out["html"] = Path("/run/readiness_report.html").read_text(encoding="utf-8")
+except GateClosed as e:
+    out["msg"] = "Not yet: " + str(e)
+    out["gates"] = Run("/run").report()["gates"] if Path("/run/run.json").exists() else []
+    out["status"] = "NOT READY"
+json.dumps(out, ensure_ascii=False)
+`));
+    o.textContent = res.msg || "";
+    document.getElementById("gates").innerHTML = `<b>${esc(res.status)}</b> · ` +
+      (res.gates || []).map(g => `${g.ok ? "✅" : "❌"} ${esc(g.gate)}`).join(" · ");
+    if (res.html) window.open(URL.createObjectURL(new Blob([res.html], {type: "text/html"})), "_blank");
+    if (res.zip) {
+      const bytes = Uint8Array.from(atob(res.zip), c => c.charCodeAt(0));
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([bytes], {type: "application/zip"}));
+      a.download = "agent007_import_files.zip"; a.click();
+    }
+  } catch (e) { o.textContent = "Failed: " + e.message.split("\n").slice(-2).join(" "); }
+}
+document.getElementById("gPreview").onclick = () => goLive("preview");
+document.getElementById("gApprove").onclick = () => goLive("approve", document.getElementById("gClient").value || "client");
+document.getElementById("gExport").onclick = () => goLive("export");
+document.getElementById("gSim").onclick = () => goLive("simulate", document.getElementById("gDrop").checked ? "drop" : "");
+document.getElementById("gConfirm").onclick = () => goLive("confirm", document.getElementById("gPerson").value || "person");
+document.getElementById("gReport").onclick = () => goLive("report");
+document.getElementById("gSign").onclick = () => goLive("signoff", document.getElementById("gConsultant").value || "consultant");
 function cell(v) {
   if (!v) return "<td></td>";
-  const tip = `source: ${v.source}${v.note ? "\nnote: " + v.note : ""}`;
-  const shown = v.value === null || v.value === undefined ? "–" : (Array.isArray(v.value) ? v.value.join(", ") : v.value);
+  let tip = `source: ${v.source}${v.note ? "\nnote: " + v.note : ""}`;
+  if (v.options) tip += "\noptions:\n" + v.options.map(o => ` • ${o.value}  (${o.source})`).join("\n");
+  let shown = v.value === null || v.value === undefined ? "–" : (Array.isArray(v.value) ? v.value.join(", ") : v.value);
+  if (v.status === "conflict" && v.options) shown = v.options.map(o => o.value).join(" ≠ ");
   return `<td class="${v.status}" title="${esc(tip)}">${esc(shown)}</td>`;
 }
 function table(title, records, cols) {
@@ -159,14 +375,21 @@ function render(m, names) {
       <span class="missing">${s.missing} missing</span><span class="conflict">${s.conflict} conflict</span></div>
       <p class="muted legend"><span class="ok">&nbsp;ok&nbsp;</span> from a file or chat ·
       <span class="assumed">&nbsp;assumed&nbsp;</span> template default or rule, to confirm ·
-      <span class="missing">&nbsp;missing&nbsp;</span> must be asked. Hover a value to see its source.</p>
-      ${m.fileNotes.length ? "<p class='muted'>" + m.fileNotes.map(esc).join("<br>") + "</p>" : ""}</section>`;
-  html += `<section><h2>Open questions for the customer (${m.openQuestions.length})</h2><ol>` +
-    m.openQuestions.map(q => `<li>${esc(q.text)}${q.suggestion ? ` <span class="muted">(suggested: ${esc(q.suggestion)})</span>` : ""}</li>`).join("") + "</ol></section>";
-  html += table("Products", Object.values(m.products), ["id","description","packingUnit","piecesPerPackingUnit","grossWeightPerPackingUnitKg","storageCondition","bestBeforeTracking","inProductList"]);
+      <span class="missing">&nbsp;missing&nbsp;</span> must be asked ·
+      <span class="conflict">&nbsp;conflict&nbsp;</span> sources disagree, a person decides. Hover a value to see its source.</p>
+      ${m.fileNotes.length ? "<p class='muted'>" + m.fileNotes.map(esc).join("<br>") + "</p>" : ""}
+      ${m.s4Notes && m.s4Notes.length ? "<p class='muted'>S/4HANA: " + m.s4Notes.map(esc).join("<br>") + "</p>" : ""}
+      ${m.appliedAnswers && m.appliedAnswers.length ? "<p class='muted'>Answers: " + m.appliedAnswers.map(esc).join("<br>") + "</p>" : ""}</section>`;
+  const toConsultant = m.openQuestions.filter(q => q.owner === "consultant").length;
+  html += `<section><h2>Open questions, round ${m.round} (${m.openQuestions.length}${toConsultant ? ", handed to the consultant" : ""})</h2><ol>` +
+    m.openQuestions.map(q => `<li><span class="${q.kind === 'conflict' ? 'conflict' : q.kind === 'assumed' ? 'assumed' : 'missing'}">&nbsp;${q.kind}&nbsp;</span> ${esc(q.text)}` +
+      `${q.suggestion ? ` <span class="muted">(suggested: ${esc(q.suggestion)})</span>` : ""}` +
+      `${q.fixIn ? ` <span class="muted">· fix in ${esc(q.fixIn)}</span>` : ""}` +
+      `${q.owner === "consultant" ? ` <b>→ consultant</b>` : ""}</li>`).join("") + "</ol></section>";
+  html += table("Products", Object.values(m.products), ["id","s4Product","description","packingUnit","piecesPerPackingUnit","grossWeightPerPackingUnitKg","storageCondition","bestBeforeTracking","plant","s4StockPieces","stockCheck"]);
   html += table("Storage areas", Object.values(m.areas), ["id","description","temperature","aisles"]);
   html += table("Bins (LGM: aisle / stack / level)", Object.values(m.bins), ["id","storageArea","aisle","level","stack","maxWeight","weightUnit"]);
-  html += table("Stock", m.stock, ["product","bin","quantity","unit","pieces","bestBefore"]);
+  html += table("Stock", m.stock, ["product","bin","quantity","unit","pieces","bestBefore","temperatureCheck"]);
   document.getElementById("result").innerHTML = html;
 }
 

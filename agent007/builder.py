@@ -1,7 +1,9 @@
 """Build the warehouse model from customer files, a template and chat answers.
 
-Milestone 1 scope: customer files only (no SAP S/4HANA yet). Every value gets a source label
-and a status; anything unknown becomes an open question instead of a silent guess.
+Milestone 1: customer files, a template and chat answers. Every value gets a source label and a
+status; anything unknown becomes an open question instead of a silent guess.
+Milestone 2: SAP S/4HANA data (products, units, plants, stock) is merged in, disagreements become
+conflicts, and the customer's answers are applied on the next build (see reconcile.py).
 """
 from __future__ import annotations
 
@@ -13,8 +15,10 @@ from typing import Dict, Iterable, List, Optional
 from . import units
 from .ingest import Cell, Sheet, parse_date, parse_number, read_file
 from .locations import BIN_NAME_RULE, Location, format_bin, parse_location
-from .model import (ASSUMED, MISSING, OK, Question, Record, Value, WarehouseModel, assumed,
-                    missing, ok)
+from .model import (ASSUMED, CONFLICT, MISSING, OK, Question, Record, Value, WarehouseModel,
+                    assumed, missing, ok)
+from .reconcile import Reconciler
+from .s4 import S4Data
 
 TEMPLATE_DIR = Path(__file__).parent / "templates"
 
@@ -43,9 +47,10 @@ def _str(cell: Optional[Cell]) -> Optional[str]:
 
 
 class Builder:
-    def __init__(self, template: dict, chat: Optional[dict] = None):
+    def __init__(self, template: dict, chat: Optional[dict] = None, s4: Optional[S4Data] = None):
         self.t = template
         self.chat = chat or {}
+        self.s4 = s4
         self.naming = self.chat.get("binNaming") or template["binNaming"]
         site_src = "chat" if chat else "not given"
         self.model = WarehouseModel(site={
@@ -72,6 +77,14 @@ class Builder:
             })
             for aisle in a.get("aisles", []):
                 self.area_of_aisle[aisle.upper()] = a["id"]
+        if not self.model.areas and self.t.get("areas"):
+            src = f"template {self.t['template']}"
+            for a in self.t["areas"]:   # learned from an earlier go-live: assumed until confirmed
+                self.model.areas[a["id"]] = Record(a["id"], {
+                    "id": assumed(a["id"], src), "description": assumed(a.get("description"), src),
+                    "temperature": assumed(a.get("temperature"), src), "aisles": assumed(a.get("aisles", []), src)})
+                for aisle in a.get("aisles", []):
+                    self.area_of_aisle[aisle.upper()] = a["id"]
         if not self.model.areas:
             d = self.t["defaultArea"]
             self.model.areas[d["id"]] = Record(d["id"], {
@@ -210,7 +223,9 @@ class Builder:
             f["maxWeight"] = ok(None, "rule: floor storage has no shelf load limit")
             f["weightUnit"] = ok(None, "rule: floor storage")
         else:
-            f["maxWeight"] = assumed(bd["maxWeight"], "template default")
+            learned = self.t.get("maxWeightByAisle", {}).get(loc.aisle)
+            f["maxWeight"] = assumed(learned, f"template {self.t['template']}") if learned is not None \
+                else assumed(bd["maxWeight"], "template default")
             f["weightUnit"] = assumed(bd["weightUnit"], "template default")
         self.model.bins[name] = Record(name, f)
 
@@ -298,7 +313,9 @@ class Builder:
                     f["storageCondition"] = assumed("ambient", "template default")
             dates = [s["bestBefore"] for s in self.model.stock
                      if s["product"].value == pid and s["bestBefore"].value is not None]
-            if dates:
+            if "bestBeforeTracking" in f:
+                pass   # already known (S/4HANA shelf life or an answer)
+            elif dates:
                 f["bestBeforeTracking"] = assumed(True, f"rule: best-before dates in {dates[0].source}")
             elif _words_in(text, perishable_words):
                 f["bestBeforeTracking"] = missing(note="perishable product, no best-before date in files")
@@ -310,7 +327,11 @@ class Builder:
             p = self.model.products[s["product"].value]
             ppu = p["piecesPerPackingUnit"]
             q = s["quantity"]
-            if q.value is not None and ppu.value:
+            if s["unit"].value == "PCE" and q.value is not None:
+                s.fields["pieces"] = ok(q.value, "calculated: counted in pieces")
+            elif CONFLICT in (ppu.status, p["packingUnit"].status):
+                s.fields["pieces"] = missing(note="blocked: pieces per packing unit is in conflict")
+            elif q.value is not None and ppu.value:
                 same_unit = s["unit"].value == p["packingUnit"].value
                 s.fields["pieces"] = ok(q.value * ppu.value, "calculated: quantity x pieces per unit") if same_unit \
                     else missing(note="stock unit differs from packing unit")
@@ -320,24 +341,28 @@ class Builder:
                 s.fields["bestBefore"] = missing(s["bestBefore"].source, "perishable product without date")
 
     # ---------- questions ----------
-    def build_questions(self):
+    def build_questions(self, rec: Optional[Reconciler] = None):
         qs: List[Question] = []
         n = 0
+        matched = rec.match if rec else {}
 
-        def add(about, field, text, suggestion=None):
+        def add(about, field, text, suggestion=None, kind="missing", fix_in=None):
             nonlocal n
             n += 1
-            qs.append(Question(f"Q{n}", about, field, text, suggestion))
+            qs.append(Question(f"Q{n}", about, field, text, suggestion, kind, fix_in))
+
+        if rec:
+            rec.conflict_questions(add)
 
         unit_name = lambda iso: (units.UNITS[iso].name.lower() if iso in units.UNITS else "packing unit")
         for pid, p in self.model.products.items():
             desc = p["description"].value or pid
             pu = unit_name(p["packingUnit"].value)
-            if p.get("inProductList") and p["inProductList"].status == MISSING:
+            if p.get("inProductList") and p["inProductList"].status == MISSING and pid not in matched:
                 add(f"product {pid}", "inProductList",
                     f"{pid} is in your stock file but not in your product list. What is it?")
-            need_pcs = p["piecesPerPackingUnit"].status == MISSING
-            need_kg = p["grossWeightPerPackingUnitKg"].status == MISSING
+            need_pcs = p["piecesPerPackingUnit"].status == MISSING and p["packingUnit"].status != CONFLICT
+            need_kg = p["grossWeightPerPackingUnitKg"].status == MISSING and pid not in matched
             if need_pcs and need_kg:
                 add(f"product {pid}", "piecesPerPackingUnit, grossWeightPerPackingUnitKg",
                     f"How many pieces are in one {pu} of {desc}, and what does a full {pu} weigh in kg?")
@@ -363,7 +388,7 @@ class Builder:
             elif s["bin"].status == ASSUMED:
                 add(f"stock {s.key}", "bin",
                     f"{s['product'].value} is on a floor area without a shelf. Use the bin '{s['bin'].value}'?",
-                    s["bin"].value)
+                    s["bin"].value, "assumed")
             if s["quantity"].status == MISSING:
                 add(f"stock {s.key}", "quantity", f"How much {s['product'].value} is stored here?")
 
@@ -378,10 +403,10 @@ class Builder:
             if key[0] == "maxWeight":
                 add(f"aisle {key[1]}", "maxWeight",
                     f"Can a slot in aisle {key[1]} hold {self.t['binDefaults']['maxWeight']} kg? "
-                    f"(template default, {len(bins)} bins)", str(self.t['binDefaults']['maxWeight']))
+                    f"(template default, {len(bins)} bins)", str(self.t['binDefaults']['maxWeight']), "assumed")
             else:
                 add(f"aisle {key[1]}", "storageArea",
-                    f"Which storage area does aisle {key[1]} belong to? Assumed {key[2]}.", key[2])
+                    f"Which storage area does aisle {key[1]} belong to? Assumed {key[2]}.", key[2], "assumed")
         no_number = [pid for pid, p in self.model.products.items() if p["id"].status == ASSUMED]
         if no_number:
             add("products", "id",
@@ -392,7 +417,13 @@ class Builder:
         if ambient:
             add("products", "storageCondition",
                 f"These products are assumed to be stored at room temperature: {', '.join(ambient)}. Correct?",
-                "yes")
+                "yes", "assumed")
+        # escalation: after the agreed number of customer rounds, open items go to the consultant
+        rounds = self.t.get("maxCustomerRounds", 3)
+        self.model.round = int(self.chat.get("round", 1))
+        if self.model.round >= rounds:
+            for q in qs:
+                q.owner = "consultant"
         self.model.questions = qs
 
     def build(self, paths: Iterable) -> WarehouseModel:
@@ -410,10 +441,25 @@ class Builder:
         self.build_areas()
         self.build_products(sheets)
         self.build_stock(sheets)
+        rec = Reconciler(self, self.s4)
+        rec.apply_exclusions()        # products the customer chose to leave out
+        if self.s4:
+            rec.site()
+            rec.match_products()
+        rec.merge_products()          # S/4HANA values and conflicts; answers to product questions
+        if self.s4:
+            rec.s4_only_products()
+        rec.apply_layout_answers()    # answers about bins, stock lines, room temperature
         self.complete_products()
-        self.build_questions()
+        rec.apply_confirmations()     # "yes, room temperature is right" and similar
+        rec.check_temperature()
+        if self.s4:
+            rec.check_stock()
+        self.build_questions(rec)
+        rec.unused_answers()
         return self.model
 
 
-def build_model(paths: Iterable, template: Optional[dict] = None, chat: Optional[dict] = None) -> WarehouseModel:
-    return Builder(template or load_template(), chat).build(paths)
+def build_model(paths: Iterable, template: Optional[dict] = None, chat: Optional[dict] = None,
+                s4: Optional[S4Data] = None) -> WarehouseModel:
+    return Builder(template or load_template(), chat, s4).build(paths)

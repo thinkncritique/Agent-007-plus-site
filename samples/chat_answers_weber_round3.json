@@ -1,0 +1,146 @@
+{
+  "site": "Weber Beverages, Saarbrücken",
+  "warehouse": "WB01",
+  "plant": "1010",
+  "answers": [
+    {
+      "question": "Which aisles do your pickers take orders from?",
+      "answer": "Aisles A, B and C are our picking aisles."
+    },
+    {
+      "question": "What is aisle D used for?",
+      "answer": "Bulk storage and overflow."
+    },
+    {
+      "question": "Do you have a cold room?",
+      "answer": "Yes, K1 is our cold room, 2-8 °C."
+    },
+    {
+      "question": "Where do empties go?",
+      "answer": "Floor area E near the loading door."
+    },
+    {
+      "question": "How do you name your shelf places today?",
+      "answer": "Aisle letter, level, slot - like A3/7."
+    }
+  ],
+  "areas": [
+    {
+      "id": "PICK",
+      "description": "Picking aisles A-C",
+      "temperature": "ambient",
+      "aisles": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "BULK",
+      "description": "Bulk and overflow, aisle D",
+      "temperature": "ambient",
+      "aisles": [
+        "D"
+      ]
+    },
+    {
+      "id": "CHILL",
+      "description": "Cold room K1, 2-8 °C",
+      "temperature": "chilled",
+      "aisles": [
+        "K1"
+      ]
+    },
+    {
+      "id": "FLOOR",
+      "description": "Floor area E for empties",
+      "temperature": "ambient",
+      "aisles": [
+        "E"
+      ]
+    }
+  ],
+  "binNaming": "{aisle}-{level:2}-{slot:2}",
+  "round": 3,
+  "decisions": [
+    {
+      "about": "product MM-400",
+      "field": "piecesPerPackingUnit",
+      "value": 20,
+      "note": "Anna: a crate holds 20 bottles; S/4HANA to be corrected"
+    },
+    {
+      "about": "product MM-400",
+      "field": "grossWeightPerPackingUnitKg",
+      "value": 9.0
+    },
+    {
+      "about": "product MM-400",
+      "field": "storageCondition",
+      "value": "chilled",
+      "note": "label: keep at max. 8 °C"
+    },
+    {
+      "about": "product WA-151",
+      "field": "stockCheck",
+      "value": 200,
+      "note": "recounted: 200 pieces, S/4HANA is right"
+    },
+    {
+      "about": "product EMP-01",
+      "field": "include",
+      "value": "leave out",
+      "note": "empties are not managed in LGM"
+    },
+    {
+      "about": "stock MM-410@A-03-08",
+      "field": "temperatureCheck",
+      "value": "CHILL",
+      "note": "Anna: make A-03-08 part of the chilled area"
+    },
+    {
+      "about": "aisle A",
+      "field": "maxWeight",
+      "value": 100
+    },
+    {
+      "about": "aisle B",
+      "field": "maxWeight",
+      "value": 500
+    },
+    {
+      "about": "aisle C",
+      "field": "maxWeight",
+      "value": 200
+    },
+    {
+      "about": "aisle D",
+      "field": "maxWeight",
+      "value": 800
+    },
+    {
+      "about": "aisle K1",
+      "field": "maxWeight",
+      "value": 100
+    },
+    {
+      "about": "products",
+      "field": "storageCondition",
+      "value": "yes"
+    },
+    {
+      "about": "product AJ-100",
+      "field": "s4Product",
+      "value": "5002",
+      "note": "yes, AJ-100 is 5002 in S/4HANA"
+    },
+    {
+      "about": "stock MM-400@A-03-07",
+      "field": "temperatureCheck",
+      "value": "CHILL",
+      "note": "Anna: yes, make A-03-07 part of the chilled area"
+    }
+  ],
+  "expressCutOff": "14:00",
+  "featureProduct": "MM-400"
+}

@@ -36,6 +36,7 @@
     <p><input type="file" id="files" multiple accept=".xlsx,.csv"></p>
     <p class="muted">Chat answers (optional, JSON – e.g. samples/chat_answers_weber.json):</p>
     <textarea id="chat"></textarea>
+    <p><label><input type="checkbox" id="s4" checked> Include SAP S/4HANA mock data (milestone 2)</label></p>
     <p><button id="build">Build model</button> <span id="error"></span></p>
   </section>
   <div id="result"></div>
@@ -63,6 +64,7 @@ document.getElementById("build").onclick = async () => {
     try { JSON.parse(chat); } catch (e) { err.textContent = "Chat answers are not valid JSON."; return; }
     fd.append("chat", chat);
   }
+  fd.append("s4", document.getElementById("s4").checked ? "true" : "false");
   const res = await fetch("/api/model", { method: "POST", body: fd });
   if (!res.ok) { err.textContent = "Build failed: " + res.status; return; }
   const m = await res.json();
